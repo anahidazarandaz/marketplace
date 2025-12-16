@@ -21,6 +21,17 @@ return [
             'class' => \yii\console\controllers\FixtureController::class,
             'namespace' => 'common\fixtures',
           ],
+          'migrate' => [
+            'class' => 'yii\console\controllers\MigrateController',
+            'migrationNamespaces' => [
+                
+            ],
+            'migrationPath' => [
+                '@console/migrations',
+                // '@subModules/hesabro-helpers/src/migrations',
+                '@subModules/sidebar/src/migrations',
+            ],
+          ],
     ],
     'components' => [
         'log' => [

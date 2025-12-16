@@ -7,73 +7,73 @@ use backend\assets\AppAsset;
 use common\widgets\Alert;
 use yii\bootstrap5\Breadcrumbs;
 use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
 
 AppAsset::register($this);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100">
+<html lang="<?= Yii::$app->language ?>">
 <head>
     <meta charset="<?= Yii::$app->charset ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
 </head>
-<body class="d-flex flex-column h-100">
+<body>
 <?php $this->beginBody() ?>
 
-<header>
-    <?php
-    NavBar::begin([
-        'brandLabel' => Yii::$app->name,
-        'brandUrl' => Yii::$app->homeUrl,
-        'options' => [
-            'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top',
-        ],
-    ]);
-    $menuItems = [
-        ['label' => 'Home', 'url' => ['/site/index']],
-    ];
-    if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Login', 'url' => ['/site/login']];
-    }     
-    echo Nav::widget([
-        'options' => ['class' => 'navbar-nav me-auto mb-2 mb-md-0'],
-        'items' => $menuItems,
-    ]);
-    if (Yii::$app->user->isGuest) {
-        echo Html::tag('div',Html::a('Login',['/site/login'],['class' => ['btn btn-link login text-decoration-none']]),['class' => ['d-flex']]);
-    } else {
-        echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
-            . Html::submitButton(
-                'Logout (' . Yii::$app->user->identity->username . ')',
-                ['class' => 'btn btn-link logout text-decoration-none']
-            )
-            . Html::endForm();
-    }
-    NavBar::end();
-    ?>
-</header>
 
-<main role="main" class="flex-shrink-0">
-    <div class="container">
-        <?= Breadcrumbs::widget([
-            'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
-        ]) ?>
-        <?= Alert::widget() ?>
-        <?= $content ?>
-    </div>
-</main>
+    <!-- <div class="preloader">
+        <div class="lds-ripple">
+            <div class="lds-pos"></div>
+            <div class="lds-pos"></div>
+        </div>
+    </div> -->
+    <div id="main-wrapper">
+        <div id="vue-handled-sidebar">
+        </div>
 
-<footer class="footer mt-auto py-3 text-muted">
-    <div class="container">
-        <p class="float-start">&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></p>
-        <p class="float-end"><?= Yii::powered() ?></p>
+        <?= $this->render(
+            '@backend/views/layouts/sidebar',
+            [
+                //TODO: Add menu items
+                'menuItems' => [],
+            ]
+        ); ?>
+        <div class="page-wrapper-container">
+            <div class="page-wrapper">
+                <?php if (isset($this->params['breadcrumbs'])): ?>
+                    <div class="page-wrapper-content page-breadcrumb bg-white ">
+                        <div class="row flex-column flex-md-row">
+                            <div class="col-12 col-lg-3 align-self-start align-self-md-center">
+                                <nav class="d-flex align-items-center">
+                                    <?= Breadcrumbs::widget([
+                                        'options' => ['class' => 'breadcrumb mb-0 justify-content-start  p-0 bg-white'],
+                                        'homeLink' => [
+                                            'label' => '<span class="fal fa-home"></span>',
+                                            'url' => Yii::$app->homeUrl,
+                                            'encode' => false// Requested feature
+                                        ],
+                                        'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
+                                        'itemTemplate' => "<li class=\"breadcrumb-item\">{link}</li>\n",
+                                        'activeItemTemplate' => "<li class=\"breadcrumb-item active\">{link}</li>\n",
+                                    ]) ?>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
+                <div class="page-content container-fluid text-left">
+                    <div>
+                        <?= Alert::widget() ?>
+                    </div>
+                    <div> <?= $content ?></div>
+                </div>
+            </div>
+        </div>
     </div>
-</footer>
 
 <?php $this->endBody() ?>
 </body>
