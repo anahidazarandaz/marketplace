@@ -1,0 +1,47 @@
+<?php
+
+namespace common\models;
+
+use yii\behaviors\TimestampBehavior;
+use yii\db\ActiveRecord;
+
+class AttributeValue extends ActiveRecord
+{
+    public static function tableName()
+    {
+        return 'AttributeValue';
+    }
+
+    public function behaviors()
+    {
+        return [TimestampBehavior::class,];
+    }
+
+    public function rules()
+    {
+        return [[['attribute_id'], 'required'], [['value_text'], 'string'], [['value_numeric'], 'number'], [['attribute_id'], 'integer'],];
+    }
+
+    public function attributeLabels()
+    {
+        return ['id' => 'ID', 'attribute_id' => 'Attribute', 'value_text' => 'Text Value', 'value_numeric' => 'Numeric Value', 'created_at' => 'Created At', 'created_by' => 'Created By', 'updated_at' => 'Updated At', 'updated_by' => 'Updated By',];
+    }
+
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        $scenarios['create'] = ['attribute_id', 'value_text', 'value_numeric'];
+        $scenarios['update'] = ['attribute_id', 'value_text', 'value_numeric'];
+        return $scenarios;
+    }
+
+    public function getAttribute($name)
+    {
+        return $this->hasOne(Attribute::class, ['id' => 'attribute_id']);
+    }
+
+    public function getVariants()
+    {
+        return $this->hasMany(ProductVariantAttribute::class, ['attribute_value_id' => 'id']);
+    }
+}

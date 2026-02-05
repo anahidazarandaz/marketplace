@@ -1,7 +1,0 @@
-[submodule "subModules/hesabro-helpers"]
-	path = subModules/hesabro-helpers
-	url = git@git.abrsa.ir:hesabro/backend-modules/helpers.git
-[submodule "subModules/sidebar"]
-	path = subModules/sidebar
-	url = git@git.abrsa.ir:hesabro/backend-modules/sidebar.git
-	branch = leftbar-tips-mobile
