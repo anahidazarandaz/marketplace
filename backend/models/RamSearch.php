@@ -10,7 +10,11 @@ class RamSearch extends Ram
 {
     public function rules()
     {
-        return [[['id'], 'integer'], [['value'], 'safe'], [['is_active'], 'boolean'],];
+        return [
+            [['id'], 'integer'],
+            [['value'], 'safe'],
+            [['is_active'], 'boolean'],
+        ];
     }
 
     public function scenarios()
@@ -22,7 +26,10 @@ class RamSearch extends Ram
     {
         $query = Ram::find();
 
-        $dataProvider = new ActiveDataProvider(['query' => $query, 'sort' => ['defaultOrder' => ['id' => SORT_DESC]],]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => ['defaultOrder' => ['id' => SORT_DESC]],
+        ]);
 
         $this->load($params);
 
@@ -30,9 +37,13 @@ class RamSearch extends Ram
             return $dataProvider;
         }
 
-        $query->andFilterWhere(['id' => $this->id, 'is_active' => $this->is_active,]);
+        $query->andFilterWhere([
+            'id' => $this->id,
+            'is_active' => $this->is_active,
+        ]);
 
         $query->andFilterWhere(['like', 'value', $this->value]);
+
 
         return $dataProvider;
     }

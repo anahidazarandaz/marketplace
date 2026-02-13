@@ -1,12 +1,8 @@
 <?php
-
 namespace common\models;
 
-use yii;
 use yii\db\ActiveRecord;
 use yii\behaviors\TimestampBehavior;
-use yii\behaviors\BlameableBehavior;
-use yii2tech\ar\softdelete\SoftDeleteBehavior;
 use yii\helpers\ArrayHelper;
 
 class Attribute extends ActiveRecord
@@ -18,23 +14,38 @@ class Attribute extends ActiveRecord
 
     public static function listOptions(): array
     {
-        $attributes = self::find()->where(['is_deleted' => false])->all();
+        $attributes = self::find()->all();
         return ArrayHelper::map($attributes, 'id', 'name');
     }
 
     public function behaviors()
     {
-        return [TimestampBehavior::class, BlameableBehavior::class, 'softDeleteBehavior' => ['class' => SoftDeleteBehavior::class, 'softDeleteAttributeValues' => ['is_deleted' => true], 'restoreAttributeValues' => ['is_deleted' => false],]];
+        return [TimestampBehavior::class];
     }
 
     public function rules()
     {
-        return [[['name', 'type'], 'required'], [['display_label'], 'string'], [['is_filterable', 'is_required'], 'boolean'], [['name'], 'string', 'max' => 255], [['type'], 'in', 'range' => ['text', 'number', 'boolean', 'select']],];
+        return [
+            [['name', 'type'], 'required'],
+            [['display_label'], 'string'],
+            [['is_filterable', 'is_required'], 'boolean'],
+            [['name'], 'string', 'max' => 255],
+            [['type'], 'in', 'range' => ['text', 'number', 'boolean', 'select']],
+        ];
     }
 
     public function attributeLabels()
     {
-        return ['id' => 'ID', 'name' => 'Name', 'type' => 'Type', 'display_label' => 'Display Label', 'is_filterable' => 'Filterable', 'is_required' => 'Required', 'is_deleted' => 'Deleted', 'created_at' => 'Created At', 'created_by' => 'Created By', 'updated_at' => 'Updated At', 'updated_by' => 'Updated By',];
+        return [
+            'id' => 'ID',
+            'name' => 'Name',
+            'type' => 'Type',
+            'display_label' => 'Display Label',
+            'is_filterable' => 'Filterable',
+            'is_required' => 'Required',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
     }
 
     public function scenarios()

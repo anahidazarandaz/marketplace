@@ -24,8 +24,16 @@ class AttributeValue extends ActiveRecord
 
     public function attributeLabels()
     {
-        return ['id' => 'ID', 'attribute_id' => 'Attribute', 'value_text' => 'Text Value', 'value_numeric' => 'Numeric Value', 'created_at' => 'Created At', 'created_by' => 'Created By', 'updated_at' => 'Updated At', 'updated_by' => 'Updated By',];
+        return [
+            'id' => 'ID',
+            'attribute_id' => 'Attribute',
+            'value_text' => 'Text Value',
+            'value_numeric' => 'Numeric Value',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
     }
+
 
     public function scenarios()
     {

@@ -34,13 +34,13 @@ AppAsset::register($this);
         <div id="vue-handled-sidebar">
         </div>
 
-        <?= $this->render(
-            '@backend/views/layouts/sidebar',
-            [
-                //TODO: Add menu items
-                'menuItems' => [],
-            ]
-        ); ?>
+<!--        --><?php //= $this->render(
+//            '@backend/views/layouts/sidebar',
+//            [
+//                //TODO: Add menu items
+//                'menuItems' => [],
+//            ]
+//        ); ?>
         <div class="page-wrapper-container">
             <div class="page-wrapper">
                 <?php if (isset($this->params['breadcrumbs'])): ?>

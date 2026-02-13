@@ -10,11 +10,22 @@ return [
     'id' => 'app-backend',
     'basePath' => dirname(__DIR__),
     'controllerNamespace' => 'backend\controllers',
-    'bootstrap' => ['log', \common\components\TenantDatabaseBootstrap::class],
-    'modules' => [],
-    'as moduleAccess' => [
-        'class' => \common\filters\ModuleAccessFilter::class,
+    'bootstrap' => [
+        'api',
+        'gii',
+        'log', \common\components\TenantDatabaseBootstrap::class],
+    'modules' => [
+        'api' => [
+            'class' => 'api\Module',
+        ],
+        'gii' => YII_ENV_DEV ? [
+            'class' => 'yii\gii\Module',
+            'allowedIPs' => ['127.0.0.1', '::1', 'localhost'],
+        ] : [],
     ],
+//    'as moduleAccess' => [
+//        'class' => \common\filters\ModuleAccessFilter::class,
+//    ],
     'components' => [
         'request' => [
             'csrfParam' => '_csrf-backend',
@@ -43,7 +54,15 @@ return [
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
+//            'enableStrictParsing' => true,
             'rules' => [
+                [
+                    'class' => yii\rest\UrlRule::class,
+                    'controller' => ['api/v1/product'],
+                    'pluralize'  => false,
+                ],
+
+//                'api/v1/product/<action:\w+>' => 'api/v1/product/<action>',
             ],
         ],
     ],

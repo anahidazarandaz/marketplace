@@ -92,7 +92,8 @@ class CategoryController extends Controller
     }
 
     protected function findModel($id){
-        if ($model = Category::findOne($id) !== null){
+        $model = Category::findOne($id);
+        if ($model !== null){
             return $model;
         }
         throw new NotFoundHttpException("The requested category doesn't exist.");

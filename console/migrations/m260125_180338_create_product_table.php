@@ -20,7 +20,7 @@ class m260125_180338_create_product_table extends Migration
         $this->createTable('{{%product}}', [
             'id' => $this->bigPrimaryKey(),
             'name' => $this->string()->notNull(),
-            'slug' => $this->string()->unique()->notNull(),
+            'slug' => $this->string(191)->unique()->notNull(),
             'description' => $this->text(),
             'short_description' => $this->text(),
             'status' => "ENUM('Draft','Published','Archived') DEFAULT 'Draft'",
@@ -29,7 +29,9 @@ class m260125_180338_create_product_table extends Migration
             'meta_title' => $this->string(),
             'meta_description' => $this->text(),
             'created_at' => $this->dateTime()->defaultExpression('CURRENT_TIMESTAMP'),
+            'created_by' => $this->bigInteger()->null(),
             'updated_at' => $this->dateTime()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
+            'updated_by' => $this->bigInteger()->null(),
             'is_deleted' => $this->boolean()->defaultValue(false),
             'deleted_by' => $this->bigInteger()->null(),
             'deleted_at' => $this->dateTime()->null(),

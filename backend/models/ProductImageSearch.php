@@ -10,7 +10,11 @@ class ProductImageSearch extends ProductImage
 {
     public function rules()
     {
-        return [[['id', 'product_id', 'variant_id', 'sort_order'], 'integer'], [['image_url', 'alt_text'], 'safe'], [['is_primary', 'is_thumbnail'], 'boolean'],];
+        return [
+            [['id', 'product_id', 'variant_id', 'sort_order', 'deleted_by'], 'integer'],
+            [['image_url', 'alt_text'], 'safe'],
+            [['is_primary', 'is_thumbnail', 'is_deleted'], 'boolean'],
+        ];
     }
 
     public function scenarios()
@@ -30,7 +34,18 @@ class ProductImageSearch extends ProductImage
             return $dataProvider;
         }
 
-        $query->andFilterWhere(['product_id' => $this->product_id, 'variant_id' => $this->variant_id, 'is_primary' => $this->is_primary, 'is_thumbnail' => $this->is_thumbnail,]);
+        $query->andFilterWhere([
+            'id' => $this->id,
+            'product_id' => $this->product_id,
+            'variant_id' => $this->variant_id,
+            'sort_order' => $this->sort_order,
+            'is_primary' => $this->is_primary,
+            'is_thumbnail' => $this->is_thumbnail,
+            'deleted_by' => $this->deleted_by,
+        ]);
+
+        $query->andFilterWhere(['like', 'image_url', $this->image_url])
+            ->andFilterWhere(['like', 'alt_text', $this->alt_text]);
 
         return $dataProvider;
     }

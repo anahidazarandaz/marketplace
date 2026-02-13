@@ -12,17 +12,17 @@ class m260125_180902_create_product_variant_attribute_table extends Migration
      */
     public function safeUp()
     {
-        $this->createTable('{{%ProductVariantAttribute}}', [
+        $this->createTable('{{%product_variant_attribute}}', [
             'id' => $this->bigPrimaryKey(),
             'variant_id' => $this->bigInteger()->notNull(),
             'attribute_value_id' => $this->bigInteger()->notNull(),
         ]);
 
-        $this->createIndex('idx_variant_id', '{{%ProductVariantAttribute}}', 'variant_id');
-        $this->createIndex('idx_attribute_value_id', '{{%ProductVariantAttribute}}', 'attribute_value_id');
+        $this->createIndex('idx_variant_id', '{{%product_variant_attribute}}', 'variant_id');
+        $this->createIndex('idx_attribute_value_id', '{{%product_variant_attribute}}', 'attribute_value_id');
 
-        $this->addForeignKey('fk_pva_variant', '{{%ProductVariantAttribute}}', 'variant_id', '{{%ProductVariant}}', 'id', 'CASCADE', 'CASCADE');
-        $this->addForeignKey('fk_pva_attribute_value', '{{%ProductVariantAttribute}}', 'attribute_value_id', '{{%AttributeValue}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk_pva_variant', '{{%product_variant_attribute}}', 'variant_id', '{{%ProductVariant}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk_pva_attribute_value', '{{%product_variant_attribute}}', 'attribute_value_id', '{{%AttributeValue}}', 'id', 'CASCADE', 'CASCADE');
     }
 
     /**
@@ -30,9 +30,9 @@ class m260125_180902_create_product_variant_attribute_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropForeignKey('fk_pva_variant', '{{%ProductVariantAttribute}}');
-        $this->dropForeignKey('fk_pva_attribute_value', '{{%ProductVariantAttribute}}');
+        $this->dropForeignKey('fk_pva_variant', '{{%product_variant_attribute}}');
+        $this->dropForeignKey('fk_pva_attribute_value', '{{%product_variant_attribute}}');
 
-        $this->dropTable('{{%ProductVariantAttribute}}');
+        $this->dropTable('{{%product_variant_attribute}}');
     }
 }

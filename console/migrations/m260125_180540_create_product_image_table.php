@@ -12,7 +12,7 @@ class m260125_180540_create_product_image_table extends Migration
      */
     public function safeUp()
     {
-        $this->createTable('{{%ProductImage}}', [
+        $this->createTable('{{%product_image}}', [
             'id' => $this->bigPrimaryKey(),
             'product_id' => $this->bigInteger()->null(),
             'variant_id' => $this->bigInteger()->null(),
@@ -27,12 +27,12 @@ class m260125_180540_create_product_image_table extends Migration
             'deleted_at' => $this->dateTime()->null(),
         ]);
 
-        $this->createIndex('idx_product_id', '{{%ProductImage}}', 'product_id');
-        $this->createIndex('idx_variant_id', '{{%ProductImage}}', 'variant_id');
-        $this->createIndex('idx_is_deleted', '{{%ProductImage}}', 'is_deleted');
+        $this->createIndex('idx_product_id', '{{%product_image}}', 'product_id');
+        $this->createIndex('idx_variant_id', '{{%product_image}}', 'variant_id');
+        $this->createIndex('idx_is_deleted', '{{%product_image}}', 'is_deleted');
 
-        $this->addForeignKey('fk_product_image_product', '{{%ProductImage}}', 'product_id', '{{%Product}}', 'id', 'CASCADE', 'SET NULL');
-        $this->addForeignKey('fk_product_image_variant', '{{%ProductImage}}', 'variant_id', '{{%ProductVariant}}', 'id', 'CASCADE', 'SET NULL');
+        $this->addForeignKey('fk_product_image_product', '{{%product_image}}', 'product_id', '{{%Product}}', 'id', 'CASCADE', 'SET NULL');
+        $this->addForeignKey('fk_product_image_variant', '{{%product_image}}', 'variant_id', '{{%ProductVariant}}', 'id', 'CASCADE', 'SET NULL');
     }
 
     /**
@@ -40,9 +40,9 @@ class m260125_180540_create_product_image_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropForeignKey('fk_product_image_product', '{{%ProductImage}}');
-        $this->dropForeignKey('fk_product_image_variant', '{{%ProductImage}}');
+        $this->dropForeignKey('fk_product_image_product', '{{%product_image}}');
+        $this->dropForeignKey('fk_product_image_variant', '{{%product_image}}');
 
-        $this->dropTable('{{%ProductImage}}');
+        $this->dropTable('{{%product_image}}');
     }
 }

@@ -20,7 +20,7 @@ class m260125_175759_create_category_table extends Migration
         $this->createTable('{{%category}}', [
             'id' => $this->bigPrimaryKey(),
             'name' => $this->string()->notNull(),
-            'slug' => $this->string()->notNull()->unique(),
+            'slug' => $this->string(191)->notNull()->unique(),
             'description' => $this->text(),
             'parent_id' => $this->bigInteger()->null(),
             'level' => $this->tinyInteger()->defaultValue(0),
@@ -29,7 +29,9 @@ class m260125_175759_create_category_table extends Migration
             'meta_title' => $this->string(),
             'meta_description' => $this->text(),
             'created_at' => $this->dateTime()->defaultExpression('CURRENT_TIMESTAMP'),
+            'created_by' => $this->bigInteger()->null(),
             'updated_at' => $this->dateTime()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
+            'updated_by' => $this->bigInteger()->null(),
             'is_deleted' => $this->boolean()->defaultValue(false),
             'deleted_by' => $this->bigInteger()->null(),
             'deleted_at' => $this->dateTime()->null(),

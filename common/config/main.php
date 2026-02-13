@@ -12,18 +12,18 @@ return [
         ],
     ],
     'bootstrap' => [
-        'hesabro\helpers\Bootstrap', 'helpers',
+//        'hesabro\helpers\Bootstrap', 'helpers',
     ],
     'extensions' => [
-        'hesabro/helpers' =>
-        [
-            'name' => 'hesabro/helpers',
-            'version' => '1.0.13',
-            'alias' =>
-                [
-                    '@hesabro/helpers' => '@subModules/hesabro-helpers/src',
-                ],
-        ],
+//        'hesabro/helpers' =>
+//        [
+//            'name' => 'hesabro/helpers',
+//            'version' => '1.0.13',
+//            'alias' =>
+//                [
+//                    '@hesabro/helpers' => '@subModules/hesabro-helpers/src',
+//                ],
+//        ],
     ],
     'modules' => [
         'helpers' => [

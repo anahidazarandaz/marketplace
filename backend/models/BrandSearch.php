@@ -10,7 +10,11 @@ class BrandSearch extends Brand
 {
     public function rules()
     {
-        return [[['id', 'deleted_by'], 'integer'], [['name', 'slug', 'description'], 'safe'], [['is_active'], 'boolean'],];
+        return [
+            [['id', 'deleted_by'], 'integer'],
+            [['name', 'slug', 'description'], 'safe'],
+            [['is_active', 'is_deleted'], 'boolean'],
+        ];
     }
 
     public function scenarios()
@@ -22,7 +26,10 @@ class BrandSearch extends Brand
     {
         $query = Brand::find()->andWhere(['is_deleted' => false]);
 
-        $dataProvider = new ActiveDataProvider(['query' => $query, 'sort' => ['defaultOrder' => ['id' => SORT_DESC]],]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => ['defaultOrder' => ['id' => SORT_DESC]],
+        ]);
 
         $this->load($params);
 
@@ -30,9 +37,16 @@ class BrandSearch extends Brand
             return $dataProvider;
         }
 
-        $query->andFilterWhere(['id' => $this->id, 'is_active' => $this->is_active,]);
+        $query->andFilterWhere([
+            'id' => $this->id,
+            'is_active' => $this->is_active,
+            'is_deleted' => $this->is_deleted,
+            'deleted_by' => $this->deleted_by,
+        ]);
 
-        $query->andFilterWhere(['like', 'name', $this->name])->andFilterWhere(['like', 'slug', $this->slug])->andFilterWhere(['like', 'description', $this->description]);
+        $query->andFilterWhere(['like', 'name', $this->name])
+            ->andFilterWhere(['like', 'slug', $this->slug])
+            ->andFilterWhere(['like', 'description', $this->description]);
 
         return $dataProvider;
     }

@@ -1,20 +1,19 @@
 <?php
+namespace backend\controllers;
 
-namespace app\backend\controllers;
-
-use app\backend\models\ProductSearch;
+use backend\models\ProductSearch;
 use common\models\Product;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
-
+use yii\db\ActiveRecord;
 class ProductController extends Controller
 {
     public function behaviors()
     {
-        return ['verbs' => ['class' => VerbFilter::class, 'action' => ['delete' => ['POST'],],], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin'],],],],];
+        return ['verbs' => ['class' => VerbFilter::class, 'actions' => ['delete' => ['POST'],],], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin', '?', '@'],],],],];
     }
 
     public function actionIndex()

@@ -12,7 +12,7 @@ class m260125_180746_create_attribute_value_table extends Migration
      */
     public function safeUp()
     {
-        $this->createTable('{{%AttributeValue}}', [
+        $this->createTable('{{%attribute_value}}', [
             'id' => $this->bigPrimaryKey(),
             'attribute_id' => $this->bigInteger()->notNull(),
             'value_text' => $this->string(255)->null(),
@@ -21,8 +21,8 @@ class m260125_180746_create_attribute_value_table extends Migration
             'updated_at' => $this->dateTime()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->createIndex('idx_attribute_id', '{{%AttributeValue}}', 'attribute_id');
-        $this->addForeignKey('fk_attribute_value_attribute', '{{%AttributeValue}}', 'attribute_id', '{{%Attribute}}', 'id', 'CASCADE', 'CASCADE');
+        $this->createIndex('idx_attribute_id', '{{%attribute_value}}', 'attribute_id');
+        $this->addForeignKey('fk_attribute_value_attribute', '{{%attribute_value}}', 'attribute_id', '{{%Attribute}}', 'id', 'CASCADE', 'CASCADE');
     }
 
     /**
@@ -30,7 +30,7 @@ class m260125_180746_create_attribute_value_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropForeignKey('fk_attribute_value_attribute', '{{%AttributeValue}}');
-        $this->dropTable('{{%AttributeValue}}');
+        $this->dropForeignKey('fk_attribute_value_attribute', '{{%attribute_value}}');
+        $this->dropTable('{{%attribute_value}}');
     }
 }

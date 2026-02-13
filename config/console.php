@@ -8,14 +8,6 @@
 //    'charset' => 'utf8',
 //];
 
-$db = [
-    'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=127.0.0.1;dbname=yii2advanced',
-    'username' => 'root',
-    'password' => '',
-    'charset' => 'utf8',
-];
-
 return [
     'id' => 'basic-console',
     'basePath' => dirname(__DIR__),

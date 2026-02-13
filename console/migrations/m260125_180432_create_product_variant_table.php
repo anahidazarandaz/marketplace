@@ -15,7 +15,7 @@ class m260125_180432_create_product_variant_table extends Migration
         $this->createTable('{{%product_variant}}', [
             'id' => $this->bigPrimaryKey(),
             'product_id' => $this->bigInteger()->notNull(),
-            'sku' => $this->string()->unique()->notNull(),
+            'sku' => $this->string(191)->unique()->notNull(),
             'variant_label' => $this->string()->notNull(),
             'status' => "ENUM('Active','Inactive') DEFAULT 'Active'",
             'price_reference' => $this->decimal(20,4)->notNull(),
@@ -25,7 +25,9 @@ class m260125_180432_create_product_variant_table extends Migration
             'storage_id' => $this->bigInteger()->null(),
             'ram_id' => $this->bigInteger()->null(),
             'created_at' => $this->dateTime()->defaultExpression('CURRENT_TIMESTAMP'),
+            'created_by' => $this->bigInteger()->null(),
             'updated_at' => $this->dateTime()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
+            'updated_by' => $this->bigInteger()->null(),
             'is_deleted' => $this->boolean()->defaultValue(false),
             'deleted_by' => $this->bigInteger()->null(),
             'deleted_at' => $this->dateTime()->null(),

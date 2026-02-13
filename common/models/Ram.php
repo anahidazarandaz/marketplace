@@ -2,7 +2,6 @@
 
 namespace common\models;
 
-use yii\behaviors\BlameableBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
@@ -15,17 +14,27 @@ class Ram extends ActiveRecord
 
     public function behaviors()
     {
-        return [TimestampBehavior::class, BlameableBehavior::class,];
+        return [TimestampBehavior::class];
     }
 
     public function rules()
     {
-        return [[['value'], 'required'], [['as_active'], 'boolean'], [['value'], 'string', 'max' => 50]];
+        return [
+            [['value'], 'required'],
+            [['is_active'], 'boolean'],
+            [['value'], 'string', 'max' => 50],
+        ];
     }
 
     public function attributeLabels()
     {
-        return ['id' => 'ID', 'value' => 'RAM Value', 'is_active' => 'Active', 'created_at' => 'Created At', 'created_by' => 'Created By', 'updated_at' => 'Updated At', 'updated_by' => 'Updated By',];
+        return [
+            'id' => 'ID',
+            'value' => 'RAM Value',
+            'is_active' => 'Active',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
     }
 
     public function scenarios()

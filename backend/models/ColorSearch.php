@@ -10,7 +10,11 @@ class ColorSearch extends Color
 {
     public function rules()
     {
-        return [[['id'], 'integer'], [['name', 'hex_code'], 'safe'], [['is_active'], 'boolean'],];
+        return [
+            [['id'], 'integer'],
+            [['name', 'hex_code'], 'safe'],
+            [['is_active'], 'boolean'],
+        ];
     }
 
     public function scenarios()
@@ -22,7 +26,10 @@ class ColorSearch extends Color
     {
         $query = Color::find();
 
-        $dataProvider = new ActiveDataProvider(['query' => $query, 'sort' => ['defaultOrder' => ['id' => SORT_DESC]],]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => ['defaultOrder' => ['id' => SORT_DESC]],
+        ]);
 
         $this->load($params);
 
@@ -30,9 +37,13 @@ class ColorSearch extends Color
             return $dataProvider;
         }
 
-        $query->andFilterWhere(['id' => $this->id, 'is_active' => $this->is_active,]);
+        $query->andFilterWhere([
+            'id' => $this->id,
+            'is_active' => $this->is_active,
+        ]);
 
-        $query->andFilterWhere(['like', 'name', $this->name])->andFilterWhere(['like', 'hex_code', $this->hex_code]);
+        $query->andFilterWhere(['like', 'name', $this->name])
+            ->andFilterWhere(['like', 'hex_code', $this->hex_code]);
 
         return $dataProvider;
     }

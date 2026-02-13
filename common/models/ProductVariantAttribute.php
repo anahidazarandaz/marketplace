@@ -1,9 +1,6 @@
 <?php
-
 namespace common\models;
 
-use yii\behaviors\BlameableBehavior;
-use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 
 class ProductVariantAttribute extends ActiveRecord
@@ -13,19 +10,21 @@ class ProductVariantAttribute extends ActiveRecord
         return 'ProductVariantAttribute';
     }
 
-    public function behaviors()
-    {
-        return [TimestampBehavior::class, BlameableBehavior::class,];
-    }
-
     public function rules()
     {
-        return [[['variant_id', 'attribute_value_id'], 'required'], [['variant_id', 'attribute_value_id'], 'integer'],];
+        return [
+            [['variant_id', 'attribute_value_id'], 'required'],
+            [['variant_id', 'attribute_value_id'], 'integer'],
+        ];
     }
 
     public function attributeLabels()
     {
-        return ['id' => 'ID', 'variant_id' => 'Variant', 'attribute_value_id' => 'Attribute Value', 'created_at' => 'Created At', 'created_by' => 'Created By', 'updated_at' => 'Updated At', 'updated_by' => 'Updated By',];
+        return [
+            'id' => 'ID',
+            'variant_id' => 'Variant',
+            'attribute_value_id' => 'Attribute Value',
+        ];
     }
 
     public function scenarios()
