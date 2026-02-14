@@ -2,14 +2,14 @@
 
 namespace common\models;
 
+use Yii;
 use yii\db\ActiveRecord;
-use yii\behaviors\TimestampBehavior;
-use yii\behaviors\BlameableBehavior;
 use yii\helpers\ArrayHelper;
-use yii2tech\ar\softdelete\SoftDeleteBehavior;
+use common\models\behaviors\BaseBehaviorsTrait;
 
 class Brand extends ActiveRecord
 {
+    use BaseBehaviorsTrait;
     public static function tableName()
     {
         return 'brand';
@@ -17,21 +17,10 @@ class Brand extends ActiveRecord
 
     public static function listOptions(): array
     {
-        $brands = self::find()->where(['is_deleted' => false, 'is_active' => true])->all();
-        return ArrayHelper::map($brands, 'id', 'name');
-    }
+//        $brands = self::find()->where(['is_deleted' => false, 'is_active' => true])->all();
+        $brands = self::find()->all();
 
-    public function behaviors()
-    {
-        return [
-            TimestampBehavior::class,
-            BlameableBehavior::class,
-            'softDeleteBehavior' => [
-                'class' => SoftDeleteBehavior::class,
-                'softDeleteAttributeValues' => ['is_deleted' => true],
-                'restoreAttributeValues' => ['is_deleted' => false],
-            ],
-        ];
+        return ArrayHelper::map($brands, 'id', 'name');
     }
 
     public function rules()

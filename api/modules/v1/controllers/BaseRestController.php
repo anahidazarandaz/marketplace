@@ -112,11 +112,13 @@ class BaseRestController extends ActiveController
     {
         $model = $this->findModel($id);
 
-        if (method_exists($model, 'softDelete')) {
+        //hasMethod() vs. method_exists(): hasMethod() includes attached methods by behaviors while method_exists() looks for written methods
+        if ($model->hasMethod('softDelete')) {
             if ($model->softDelete()) {
                 Yii::$app->response->statusCode = 204;
                 return null;
             }
+            throw new \yii\web\ServerErrorHttpException('Failed to soft delete the resource.');
         } else {
             if ($model->delete() !== false) {
                 Yii::$app->response->statusCode = 204;

@@ -60,6 +60,7 @@ return [
                     'class' => yii\rest\UrlRule::class,
                     'controller' => [
                         'api/v1/product',
+                        'api/v1/category',
                         'api/v1/brand',
                         'api/v1/product-variant',
                         'api/v1/product-image',

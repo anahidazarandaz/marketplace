@@ -4,13 +4,13 @@ namespace common\models;
 
 use Yii;
 use yii\db\ActiveRecord;
-use yii\behaviors\TimestampBehavior;
-use yii\behaviors\BlameableBehavior;
 use yii\helpers\ArrayHelper;
-use yii2tech\ar\softdelete\SoftDeleteBehavior;
+use common\models\behaviors\BaseBehaviorsTrait;
 
 class Category extends ActiveRecord
 {
+    use BaseBehaviorsTrait;
+
     public static function tableName()
     {
         return 'category';
@@ -20,24 +20,6 @@ class Category extends ActiveRecord
     {
         $categories = self::find()->all();
         return ArrayHelper::map($categories, 'id', 'name');
-    }
-
-    public static function find()
-    {
-        return parent::find()->where(['is_deleted' => false]);
-    }
-
-    public function behaviors()
-    {
-        return [
-            TimestampBehavior::class,
-            BlameableBehavior::class,
-            'softDeleteBehavior' => [
-                'class' => SoftDeleteBehavior::class,
-                'softDeleteAttributeValues' => ['is_deleted' => true],
-                'restoreAttributeValues' => ['is_deleted' => false],
-            ],
-        ];
     }
 
     public function rules()
@@ -50,7 +32,7 @@ class Category extends ActiveRecord
             [['name', 'meta_title'], 'string', 'max' => 255],
             [['slug'], 'string', 'max' => 191],
             [['slug'], 'unique'],
-            [['parent_id'], 'exist', 'skipOnError' => true, 'target_class' => self::class, 'targetAttribute' => ['parent_id' => 'id']],
+            [['parent_id'], 'exist', 'skipOnError' => true, 'targetClass' => self::class, 'targetAttribute' => ['parent_id' => 'id']],
         ];
     }
 

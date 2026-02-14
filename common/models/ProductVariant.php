@@ -2,29 +2,18 @@
 
 namespace common\models;
 
+use Yii;
 use yii\db\ActiveRecord;
-use yii\behaviors\TimestampBehavior;
-use yii\behaviors\BlameableBehavior;
-use yii2tech\ar\softdelete\SoftDeleteBehavior;
+use yii\helpers\ArrayHelper;
+use common\models\behaviors\BaseBehaviorsTrait;
 
 class ProductVariant extends ActiveRecord
 {
+    use BaseBehaviorsTrait;
+
     public static function tableName()
     {
         return 'product_variant';
-    }
-
-    public function behaviors()
-    {
-        return [
-            TimestampBehavior::class,
-            BlameableBehavior::class,
-            'softDeleteBehavior' => [
-                'class' => SoftDeleteBehavior::class,
-                'softDeleteAttributeValues' => ['is_deleted' => true],
-                'restoreAttributeValues' => ['is_deleted' => false],
-            ],
-        ];
     }
 
     public function rules()
