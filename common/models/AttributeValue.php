@@ -9,7 +9,7 @@ class AttributeValue extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'AttributeValue';
+        return 'attribute_value';
     }
 
     public function behaviors()

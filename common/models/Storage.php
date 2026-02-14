@@ -9,7 +9,7 @@ class Storage extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'Storage';
+        return 'storage';
     }
 
     public function behaviors()

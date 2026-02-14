@@ -12,7 +12,7 @@ class Product extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'Product';
+        return 'product';
     }
 
     public static function listOptions()

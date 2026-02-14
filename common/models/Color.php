@@ -10,7 +10,7 @@ class Color extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'Color';
+        return 'color';
     }
 
     public static function listOptions(): array

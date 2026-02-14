@@ -13,7 +13,7 @@ class Category extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'Category';
+        return 'category';
     }
 
     public static function listOptions(): array

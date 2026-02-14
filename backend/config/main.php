@@ -58,7 +58,18 @@ return [
             'rules' => [
                 [
                     'class' => yii\rest\UrlRule::class,
-                    'controller' => ['api/v1/product'],
+                    'controller' => [
+                        'api/v1/product',
+                        'api/v1/brand',
+                        'api/v1/product-variant',
+                        'api/v1/product-image',
+                        'api/v1/attribute',
+                        'api/v1/attribute-value',
+                        'api/v1/product-variant-attribute',
+                        'api/v1/color',
+                        'api/v1/storage',
+                        'api/v1/ram',
+                    ],
                     'pluralize'  => false,
                 ],
 

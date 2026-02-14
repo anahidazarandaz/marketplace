@@ -9,7 +9,7 @@ class Attribute extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'Attribute';
+        return 'attribute';
     }
 
     public static function listOptions(): array

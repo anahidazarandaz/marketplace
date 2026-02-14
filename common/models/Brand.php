@@ -12,7 +12,7 @@ class Brand extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'Brand';
+        return 'brand';
     }
 
     public static function listOptions(): array

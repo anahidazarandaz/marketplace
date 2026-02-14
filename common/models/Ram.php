@@ -9,7 +9,7 @@ class Ram extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'Ram';
+        return 'ram';
     }
 
     public function behaviors()

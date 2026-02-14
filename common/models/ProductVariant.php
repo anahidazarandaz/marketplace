@@ -11,7 +11,7 @@ class ProductVariant extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'ProductVariant';
+        return 'product_variant';
     }
 
     public function behaviors()

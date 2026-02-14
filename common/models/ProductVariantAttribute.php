@@ -7,7 +7,7 @@ class ProductVariantAttribute extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'ProductVariantAttribute';
+        return 'product_variant_attribute';
     }
 
     public function rules()

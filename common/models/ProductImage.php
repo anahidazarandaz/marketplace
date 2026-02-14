@@ -11,7 +11,7 @@ class ProductImage extends ActiveRecord
 {
     public static function tableName()
     {
-        return 'ProductImage';
+        return 'product_image';
     }
 
     public function behaviors()
