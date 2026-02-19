@@ -94,4 +94,52 @@ class ProductVariant extends ActiveRecord
     {
         return $this->hasMany(ProductVariantAttribute::class, ['variant_id' => 'id']);
     }
+
+    public function getPriceHistory()
+    {
+        return $this->hasMany(ProductVariantPriceHistory::class, ['variant_id' => 'id'])
+            ->orderBy(['created_at' => SORT_DESC]);
+    }
+
+    public function getDiscountItems()
+    {
+        return $this->hasMany(DiscountItem::class, ['variant_id' => 'id'])
+            ->joinWith('discount')
+            ->andWhere(['discount.is_active' => 1]);
+    }
+
+    public function getActiveDiscounts()
+    {
+        return $this->getDiscountItems()
+            ->andWhere(['<=', 'discount.starts_at', date('Y-m-d H:i:s')])
+            ->andWhere(['>=', 'discount.ends_at', date('Y-m-d H:i:s')]);
+    }
+
+    public function getFinalPrice()
+    {
+        $basePrice = $this->price_reference;
+        $bestPrice = $basePrice;
+
+        foreach ($this->activeDiscounts as $item) {
+            if ($item->discount->isValidNow()) {
+                $newPrice = $item->discount->applyToPrice($basePrice);
+                if ($newPrice < $bestPrice) {
+                    $bestPrice = $newPrice;
+                }
+            }
+        }
+
+        return $bestPrice;
+    }
+
+    public function fields()
+    {
+        $fields = parent::fields();
+
+        $fields['final_price'] = function() { return $this->getFinalPrice(); };
+        $fields['price_history'] = function() { return $this->priceHistory; };
+        $fields['active_discounts'] = function() { return $this->activeDiscounts; };
+
+        return $fields;
+    }
 }
