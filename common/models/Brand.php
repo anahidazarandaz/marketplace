@@ -17,8 +17,8 @@ class Brand extends ActiveRecord
 
     public static function listOptions(): array
     {
-//        $brands = self::find()->where(['is_deleted' => false, 'is_active' => true])->all();
-        $brands = self::find()->all();
+        $brands = self::find()->where(['is_deleted' => false, 'is_active' => true])->all();
+//        $brands = self::find()->all();
 
         return ArrayHelper::map($brands, 'id', 'name');
     }

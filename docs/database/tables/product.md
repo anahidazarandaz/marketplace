@@ -21,7 +21,7 @@ The `Product` table represents the conceptual product entity within the catalog.
 ## Columns Definition Table
 
 | Name              | Type         | Nullable | Description                                | Notes / Business Rule                                     |
-| ----------------- |--------------| -------- | ------------------------------------------ | --------------------------------------------------------- |
+| ----------------- | ------------ | -------- | ------------------------------------------ | --------------------------------------------------------- |
 | id                | BIGINT       | NO       | Primary key for the product                | Auto-incremented                                          |
 | name              | VARCHAR(255) | NO       | Product name                               | Required                                                  |
 | slug              | VARCHAR(191) | NO       | URL-friendly unique string                 | Must be unique for SEO                                    |
@@ -33,7 +33,9 @@ The `Product` table represents the conceptual product entity within the catalog.
 | meta_title        | VARCHAR(255) | YES      | SEO meta title                             | Optional                                                  |
 | meta_description  | TEXT         | YES      | SEO meta description                       | Optional                                                  |
 | created_at        | DATETIME     | NO       | Record creation timestamp                  | Default CURRENT_TIMESTAMP                                 |
+| created_by        | BIGINT       | YES      | User ID who created the record             | Optional                                                  |
 | updated_at        | DATETIME     | NO       | Last update timestamp                      | Auto-updated on modification                              |
+| updated_by        | BIGINT       | YES      | User ID who last updated the record        | Optional                                                  |
 | is_deleted        | BOOLEAN      | NO       | Soft delete flag                           | Default FALSE                                             |
 | deleted_by        | BIGINT       | YES      | User ID who deleted the record             | Nullable                                                  |
 | deleted_at        | DATETIME     | YES      | Deletion timestamp                         | Nullable                                                  |
