@@ -55,6 +55,10 @@ class CategoryController extends Controller
         $model = new Category();
         $model->setScenario('create');
 
+        // you could write it like this because save() itself run the validation.
+        // if ($model->load(Yii::$app->request->post()) && $model->save()) {}
+        // means validate() + save(false) == save()
+
         if ($model->load(Yii::$app->request->post()) && $model->validate()){
             if ($model->save(false)) {
                 Yii::$app->session->setFlash('success', 'Category created.');
