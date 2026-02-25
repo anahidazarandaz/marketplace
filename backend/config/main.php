@@ -11,12 +11,14 @@ return [
     'basePath' => dirname(__DIR__),
     'controllerNamespace' => 'backend\controllers',
     'bootstrap' => [
-        'api',
         'gii',
         'log', \common\components\TenantDatabaseBootstrap::class],
     'modules' => [
         'api' => [
-            'class' => 'api\Module',
+            'class' => 'ProductManagement\api\Module',
+        ],
+        'product_management' => [
+            'class' => 'ProductManagement\Module',
         ],
         'gii' => YII_ENV_DEV ? [
             'class' => 'yii\gii\Module',
@@ -72,9 +74,10 @@ return [
                         'api/v1/ram',
                     ],
                     'pluralize'  => false,
+                    'tokens' => [
+                      '{id}' => '<id:\\d+>', //it tells yii that id must be integer
+                    ],
                 ],
-
-//                'api/v1/product/<action:\w+>' => 'api/v1/product/<action>',
             ],
         ],
     ],

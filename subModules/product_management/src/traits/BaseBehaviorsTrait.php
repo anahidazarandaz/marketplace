@@ -1,6 +1,7 @@
 <?php
 namespace ProductManagement\traits;
 
+use yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii2tech\ar\softdelete\SoftDeleteBehavior;

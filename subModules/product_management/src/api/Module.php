@@ -1,6 +1,7 @@
 <?php
 
 namespace ProductManagement\api;
+
 class Module extends \yii\base\Module
 {
 
@@ -10,7 +11,7 @@ class Module extends \yii\base\Module
 
         $this->modules = [
             'v1' => [
-                'class' => 'api\modules\v1\Module',
+                'class' => 'ProductManagement\api\modules\v1\Module',
             ],
         ];
         \Yii::info('API module initialized - v1 registered', __METHOD__);
