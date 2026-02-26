@@ -61,21 +61,21 @@ $this->registerJs(
 );
 ?>
 
-<?php //= LayoutWidget::widget([
-//    'logoPath' => 'logo_mobit.svg',
-//    'appName' => 'Lab',
-//    'appDesc' => 'آزمایشگاه PHP آواپرداز',
-//    'profileMenuItems' => $profileMenuItems,
-//    'primaryColor' => '34, 64, 122',
-//    'whiteColor' => '255, 255, 255',
-//    'backgroundColor' => '224, 237, 255',
-//    'secondaryColor' => '57, 106, 204',
-//    'errorColor' => '184, 66, 66',
-//    'modules' => $modules,
-//    'menuItems' => $menuItems ?? [],
-//    'headerItemsView' => $headerItems ?? null,
-//    'indexUrl' => Yii::$app->urlManager->createAbsoluteUrl(['/']),
-//]) ?>
+<?= LayoutWidget::widget([
+    'logoPath' => 'logo_mobit.svg',
+    'appName' => 'Lab',
+    'appDesc' => 'آزمایشگاه PHP آواپرداز',
+    'profileMenuItems' => $profileMenuItems,
+    'primaryColor' => '34, 64, 122',
+    'whiteColor' => '255, 255, 255',
+    'backgroundColor' => '224, 237, 255',
+    'secondaryColor' => '57, 106, 204',
+    'errorColor' => '184, 66, 66',
+    'modules' => $modules,
+    'menuItems' => $menuItems ?? [],
+    'headerItemsView' => $headerItems ?? null,
+    'indexUrl' => Yii::$app->urlManager->createAbsoluteUrl(['/']),
+]) ?>
 
 
 

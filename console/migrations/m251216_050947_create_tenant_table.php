@@ -14,14 +14,14 @@ class m251216_050947_create_tenant_table extends Migration
     {
         $this->createTable('{{%tenant}}', [
             'id' => $this->primaryKey(),
-            'name' => $this->string(191)->notNull()->unique(),
-            'db_name' => $this->string(191)->notNull()->unique(),
-            'db_username' => $this->string(191)->notNull(),
+            'name' => $this->string(255)->notNull()->unique(),
+            'db_name' => $this->string(255)->notNull()->unique(),
+            'db_username' => $this->string(255)->notNull(),
             'db_password' => $this->string(255)->notNull(),
             'description' => $this->text(),
             'created_at' => $this->integer()->notNull(),
             'updated_at' => $this->integer()->notNull(),
-        ], 'ENGINE=InnoDB');
+        ]);
     }
 
     /**

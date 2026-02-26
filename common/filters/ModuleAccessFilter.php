@@ -41,12 +41,6 @@ class ModuleAccessFilter extends ActionFilter
      */
     public function beforeAction($action)
     {
-
-//        $module = Yii::$app->controller->module;
-//        if ($module && $module->id === 'api') {
-//            return parent::beforeAction($action);
-//        }
-
         // Get the current route
         $route = $action->getUniqueId();
         

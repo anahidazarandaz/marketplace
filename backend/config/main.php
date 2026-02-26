@@ -11,8 +11,8 @@ return [
     'basePath' => dirname(__DIR__),
     'controllerNamespace' => 'backend\controllers',
     'bootstrap' => [
-        'gii',
-        'log', \common\components\TenantDatabaseBootstrap::class],
+        'log', \common\components\TenantDatabaseBootstrap::class,
+    ],
     'modules' => [
         'api' => [
             'class' => 'ProductManagement\api\Module',
@@ -20,10 +20,6 @@ return [
         'product_management' => [
             'class' => 'ProductManagement\Module',
         ],
-        'gii' => YII_ENV_DEV ? [
-            'class' => 'yii\gii\Module',
-            'allowedIPs' => ['127.0.0.1', '::1', 'localhost'],
-        ] : [],
     ],
 //    'as moduleAccess' => [
 //        'class' => \common\filters\ModuleAccessFilter::class,
@@ -56,7 +52,6 @@ return [
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
-//            'enableStrictParsing' => true,
             'rules' => [
                 [
                     'class' => yii\rest\UrlRule::class,
@@ -75,7 +70,7 @@ return [
                     ],
                     'pluralize'  => false,
                     'tokens' => [
-                      '{id}' => '<id:\\d+>', //it tells yii that id must be integer
+                        '{id}' => '<id:\\d+>', //it tells yii that id must be integer
                     ],
                 ],
             ],

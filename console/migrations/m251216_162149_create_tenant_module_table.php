@@ -15,7 +15,7 @@ class m251216_162149_create_tenant_module_table extends Migration
         $this->createTable('{{%tenant_module}}', [
             'id' => $this->primaryKey(),
             'tenant_id' => $this->integer()->notNull(),
-            'module_id' => $this->string(191)->notNull(),
+            'module_id' => $this->string(255)->notNull(),
             'created_at' => $this->integer(),
             'updated_at' => $this->integer(),
         ]);

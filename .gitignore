@@ -44,5 +44,5 @@ phpunit.phar
 
 submodules/*
 !submodules/product_management
-
-runtime/logs/app.log
+!submodules/hesabro-helpers
+!submodules/sidebar
