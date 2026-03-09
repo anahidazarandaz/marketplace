@@ -11,7 +11,7 @@ class CategorySearch extends Category
     public function rules()
     {
         return [
-            [['id', 'parent_id', 'level', 'sort_order', 'created_by', 'updated_by', 'deleted_by'], 'integer'],
+            [['id', 'parent_id', 'level', 'sort_order', 'created_by', 'updated_by', 'deleted_by'], 'integer', 'message' => '{attribute} باید عدد باشد.'],
             [['name', 'slug', 'description', 'meta_title', 'meta_description'], 'safe'],
             [['is_active', 'is_deleted'], 'boolean'],
         ];

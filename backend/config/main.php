@@ -25,6 +25,15 @@ return [
 //        'class' => \common\filters\ModuleAccessFilter::class,
 //    ],
     'components' => [
+        'i18n' => [
+            'translations' => [
+                'yii/bootstrap5' => [
+                    'class' => \yii\i18n\PhpMessageSource::class,
+                    'basePath' => '@vendor/yiisoft/yii2-bootstrap5/src/messages',
+                ],
+            ],
+        ],
+
         'request' => [
             'csrfParam' => '_csrf-backend',
         ],

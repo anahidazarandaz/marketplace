@@ -24,7 +24,7 @@ class CategoryController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['admin'],
+                        'roles' => ['admin', '@', '?'],
                     ],
 //                    [
 //                        'allow' => true,
