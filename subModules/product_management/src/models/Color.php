@@ -44,12 +44,12 @@ class Color extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'name' => 'Name',
-            'hex_code' => 'Hex Code',
-            'is_active' => 'Active',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => 'شناسه',
+            'name' => 'نام رنگ',
+            'hex_code' => 'کد رنگ (Hex)',
+            'is_active' => 'وضعیت فعال',
+            'created_at' => 'تاریخ ایجاد',
+            'updated_at' => 'تاریخ بروزرسانی',
         ];
     }
 

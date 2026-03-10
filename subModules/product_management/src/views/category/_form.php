@@ -61,7 +61,7 @@ $parentCategories = ArrayHelper::map(Category::find()->where(['is_deleted' => fa
                     <label class="form-label d-block mb-2">وضعیت فعال بودن:</label>
                     <div class="form-check form-switch">
                         <input type="hidden" name="Category[is_active]" value="0">
-                        <label class="form-check-label" for="category-is_active" style="color: #555;">فعال باشد</label>
+<!--                        <label class="form-check-label" for="category-is_active" style="color: #555;">فعال باشد</label>-->
                         <input type="checkbox" class="form-check-input" id="category-is_active" name="Category[is_active]" value="1" <?= $model->is_active ? 'checked' : '' ?> style="width: 3em; height: 1.5em; cursor: pointer;">
                     </div>
                 </div>

@@ -32,12 +32,12 @@ class AttributeValue extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'attribute_id' => 'Attribute',
-            'value_text' => 'Text Value',
-            'value_numeric' => 'Numeric Value',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => 'شناسه',
+            'attribute_id' => 'ویژگی مرتبط',
+            'value_text' => 'مقدار متنی',
+            'value_numeric' => 'مقدار عددی',
+            'created_at' => 'تاریخ ایجاد',
+            'updated_at' => 'تاریخ بروزرسانی',
         ];
     }
 
@@ -51,6 +51,11 @@ class AttributeValue extends ActiveRecord
     }
 
     public function getAttribute($name)
+    {
+        return $this->hasOne(Attribute::class, ['id' => 'attribute_id']);
+    }
+
+    public function getAttributeRel()
     {
         return $this->hasOne(Attribute::class, ['id' => 'attribute_id']);
     }

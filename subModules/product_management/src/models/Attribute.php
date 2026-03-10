@@ -44,14 +44,14 @@ class Attribute extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'name' => 'Name',
-            'type' => 'Type',
-            'display_label' => 'Display Label',
-            'is_filterable' => 'Filterable',
-            'is_required' => 'Required',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => 'شناسه',
+            'name' => 'نام ویژگی',
+            'type' => 'نوع ورودی',
+            'display_label' => 'لیبل نمایشی',
+            'is_filterable' => 'قابل فیلتر',
+            'is_required' => 'ضروری',
+            'created_at' => 'تاریخ ایجاد',
+            'updated_at' => 'تاریخ بروزرسانی',
         ];
     }
 

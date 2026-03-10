@@ -36,11 +36,11 @@ class Ram extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'value' => 'RAM Value',
-            'is_active' => 'Active',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => 'شناسه',
+            'value' => 'مقدار رم',
+            'is_active' => 'وضعیت فعال',
+            'created_at' => 'تاریخ ایجاد',
+            'updated_at' => 'تاریخ بروزرسانی',
         ];
     }
 

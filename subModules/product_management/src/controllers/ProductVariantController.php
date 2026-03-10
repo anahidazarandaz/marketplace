@@ -4,6 +4,7 @@ namespace ProductManagement\controllers;
 
 use ProductManagement\models\ProductVariantSearch;
 use ProductManagement\models\ProductVariant;
+use yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
@@ -13,7 +14,7 @@ class ProductVariantController extends Controller
 {
     public function behaviors()
     {
-        return ['verbs' => ['class' => VerbFilter::class, 'action' => ['delete' => ['POST'],],], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin'],],],],];
+        return ['verbs' => ['class' => VerbFilter::class, 'actions' => ['delete' => ['POST'],],], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin', '@', '?'],],],],];
     }
 
     public function actionIndex()
@@ -31,9 +32,13 @@ class ProductVariantController extends Controller
 
     protected function findModel($id)
     {
-        if ($model = Productvariant::findOne($id) !== null) {
+        $model = ProductVariant::find()->where(['id' => $id, 'is_deleted' => 0])->one();
+        if ($model !== null) {
             return $model;
         }
+//        if ($model = Productvariant::findOne($id) !== null) {
+//            return $model;
+//        }
         throw new NotFoundHttpException("The requested product variant doesn't exist.");
     }
 

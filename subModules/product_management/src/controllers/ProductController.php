@@ -32,7 +32,8 @@ class ProductController extends Controller
 
     protected function findModel($id)
     {
-        if ($model = Product::findOne($id) !== null) {
+        $model = Product::find()->where(['id' => $id, 'is_deleted' => 0])->one();
+        if ($model !== null) {
             return $model;
         }
         throw new NotFoundHttpException("The requested product doesn't exist.");

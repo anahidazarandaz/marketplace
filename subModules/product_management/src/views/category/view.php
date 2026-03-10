@@ -26,7 +26,6 @@ $this->title = $model->name;
                 'model' => $model,
                 'options' => ['class' => 'table table-striped mb-0 text-center', 'style' => 'font-size: 14px;'],
                 'attributes' => [
-                    'id',
                     'name',
                     'slug',
                     'description:ntext',

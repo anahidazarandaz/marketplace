@@ -28,6 +28,7 @@ class Brand extends ActiveRecord
             [['name', 'slug'], 'required'],
             [['description'], 'string'],
             [['is_active', 'is_deleted'], 'boolean'],
+            [['created_by', 'updated_by', 'deleted_by'], 'integer'],
             [['name', 'logo'], 'string', 'max' => 255],
             [['slug'], 'string', 'max' => 191],
             [['slug'], 'unique'],
@@ -37,17 +38,19 @@ class Brand extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'name' => 'Name',
-            'slug' => 'Slug',
-            'logo' => 'Logo',
-            'description' => 'Description',
-            'is_active' => 'Active',
-            'is_deleted' => 'Deleted',
-            'created_at' => 'Created At',
-            'created_by' => 'Created By',
-            'updated_at' => 'Updated At',
-            'updated_by' => 'Updated By',
+            'id' => 'شناسه',
+            'name' => 'نام برند',
+            'slug' => 'نامک (Slug)',
+            'logo' => 'لوگو',
+            'description' => 'توضیحات',
+            'is_active' => 'وضعیت فعال',
+            'created_at' => 'تاریخ ایجاد',
+            'created_by' => 'ایجاد شده توسط',
+            'updated_at' => 'تاریخ بروزرسانی',
+            'updated_by' => 'بروزرسانی توسط',
+            'is_deleted' => 'حذف شده',
+            'deleted_by' => 'حذف توسط',
+            'deleted_at' => 'تاریخ حذف',
         ];
     }
 

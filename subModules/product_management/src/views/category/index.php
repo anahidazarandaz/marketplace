@@ -39,13 +39,6 @@ $parentCategories = ArrayHelper::map(Category::find()->where(['is_deleted' => fa
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn', 'header' => 'ردیف'],
                     [
-                        'attribute' => 'id',
-                        'label' => 'شناسه',
-                        'value' => function ($model) use ($toPersian) {
-                            return $toPersian($model->id);
-                        },
-                    ],
-                    [
                         'attribute' => 'name',
                         'label' => 'نام دسته‌بندی'
                     ],

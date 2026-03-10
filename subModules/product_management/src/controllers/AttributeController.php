@@ -13,7 +13,24 @@ class AttributeController extends Controller
 {
     public function behaviors()
     {
-        return ['verbs' => ['class' => VerbFilter::class, 'actions' => ['delete' => ['POST']]], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin']],],],];
+        return [
+            'verbs' => [
+                'class' => VerbFilter::class, 'actions' =>
+                    [
+                        'delete' => ['POST']
+                    ]
+            ],
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' =>
+                    [
+                        [
+                            'allow' => true,
+                            'roles' => ['admin', '@', '?'],
+                        ],
+                    ],
+                ],
+            ];
     }
 
     public function actionIndex()

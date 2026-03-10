@@ -14,7 +14,7 @@ class ColorController extends Controller
 {
     public function behaviors()
     {
-        return ['verbs' => ['class' => VerbFilter::class, 'actions' => ['delete' => ['POST']]], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin']]]],];
+        return ['verbs' => ['class' => VerbFilter::class, 'actions' => ['delete' => ['POST']]], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin', '@', '?']]]],];
     }
 
     public function actionIndex()
@@ -66,11 +66,18 @@ class ColorController extends Controller
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        if ($model->softDelete()) {
-            Yii::$app->session->setFlash('success', 'Color deleted.');
+
+//        if ($model->softDelete()) {
+//            Yii::$app->session->setFlash('success', 'Color deleted.');
+//        } else {
+//            Yii::$app->session->setFlash('error', 'Could not delete color.');
+//        }
+        if ($model->delete()) {
+            Yii::$app->session->setFlash('success', 'رنگ با موفقیت حذف شد.');
         } else {
-            Yii::$app->session->setFlash('error', 'Could not delete color.');
+            Yii::$app->session->setFlash('error', 'خطا در حذف رنگ.');
         }
+
         return $this->redirect(['index']);
     }
 }

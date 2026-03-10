@@ -14,7 +14,7 @@ class StorageController extends Controller
 {
     public function behaviors()
     {
-        return ['verbs' => ['class' => VerbFilter::class, 'actions' => ['delete' => ['POST']]], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin']]]],];
+        return ['verbs' => ['class' => VerbFilter::class, 'actions' => ['delete' => ['POST']]], 'access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['admin', '@', '?']]]],];
     }
 
     public function actionIndex()
@@ -66,10 +66,10 @@ class StorageController extends Controller
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        if ($model->softDelete()) {
-            Yii::$app->session->setFlash('success', 'Storage deleted.');
+        if ($model->delete()) {
+            Yii::$app->session->setFlash('success', 'حافظه با موفقیت حذف شد.');
         } else {
-            Yii::$app->session->setFlash('error', 'Could not delete storage.');
+            Yii::$app->session->setFlash('error', 'خطا در حذف حافظه.');
         }
         return $this->redirect(['index']);
     }
