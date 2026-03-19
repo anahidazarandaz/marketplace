@@ -22,15 +22,11 @@ $this->title = 'آیتم شمارش شماره ' . $model->id;
                 'model' => $model,
                 'options' => ['class' => 'table table-striped mb-0 text-center', 'style' => 'font-size: 14px;'],
                 'attributes' => [
-                    'id',
                     [
                         'attribute' => 'stock_count_id',
-                        'label' => 'شناسه برگه شمارش',
-                        'value' => $model->stock_count_id,
-                    ],
-                    [
-                        'attribute' => 'warehouse_id',
-                        'value' => $model->warehouse ? $model->warehouse->title : '-',
+                        'label' => 'برگه شمارش',
+//                        'value' => $model->stock_count_id,
+                        'value' => $model->stockCount ? $model->stockCount->title : '-',
                     ],
                     [
                         'attribute' => 'variant_id',
@@ -54,7 +50,15 @@ $this->title = 'آیتم شمارش شماره ' . $model->id;
                     ],
                     'cost_price',
                     'reason:ntext',
-                    'created_at:datetime',
+                    [
+                        'attribute' => 'created_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->created_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
                 ],
             ]) ?>
         </div>

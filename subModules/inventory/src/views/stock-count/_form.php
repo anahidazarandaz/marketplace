@@ -42,6 +42,15 @@ $statuses = [
                         <?= $form->field($model, 'warehouse_id')->dropDownList($warehouses, ['prompt' => 'انتخاب انبار مورد نظر...']) ?>
                     </div>
                 </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <?= $form->field($model, 'counted_at')->textInput(['type' => 'date']) ?>
+                    </div>
+                    <div class="col-md-6">
+                        <?= $form->field($model, 'approved_at')->textInput(['type' => 'date', 'placeholder' => 'تاریخ پایان گارانتی']) ?>
+                    </div>
+                </div>
             </div>
         </div>
 

@@ -77,7 +77,15 @@ $variants = ArrayHelper::map(ProductVariant::find()->where(['is_deleted' => fals
                         'format' => 'raw',
                         'contentOptions' => ['style' => 'direction: ltr;'],
                     ],
-                    'created_at:datetime',
+                    [
+                        'attribute' => 'created_at',
+                        'format' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->created_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
                     [
                         'class' => 'yii\grid\ActionColumn',
                         'template' => '{view} {update} {delete}',

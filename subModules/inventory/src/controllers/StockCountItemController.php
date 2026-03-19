@@ -41,10 +41,20 @@ class StockCountItemController extends Controller
     {
         $model = new StockCountItem();
 
+        $stockCountId = Yii::$app->request->get('stock_count_id');
+        if ($stockCountId) {
+            $model->stock_count_id = $stockCountId;
+        }
+
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'آیتم شمارش ثبت شد.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
+//        else {
+//            $errors = $model->errors;
+//            Yii::$app->session->setFlash('error', 'خطا در ذخیره: ' . json_encode($errors));
+//        }
+
         return $this->render('create', ['model' => $model]);
     }
 

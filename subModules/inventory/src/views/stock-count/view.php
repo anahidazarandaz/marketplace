@@ -37,7 +37,6 @@ $itemsProvider = new \yii\data\ActiveDataProvider([
                 'model' => $model,
                 'options' => ['class' => 'table table-striped mb-0 text-center', 'style' => 'font-size: 14px;'],
                 'attributes' => [
-                    'id',
                     'title',
                     [
                         'attribute' => 'warehouse_id',
@@ -59,9 +58,17 @@ $itemsProvider = new \yii\data\ActiveDataProvider([
                             return '<span class="badge bg-' . $bg . '">' . $label . '</span>';
                         }
                     ],
-                    'counted_at:datetime',
-                    'approved_at:datetime',
-                    'created_at:datetime',
+                    'counted_at',
+                    'approved_at',
+                    [
+                        'attribute' => 'created_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->created_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
                 ],
             ]) ?>
         </div>

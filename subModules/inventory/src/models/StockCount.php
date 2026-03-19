@@ -17,6 +17,7 @@ class StockCount extends ActiveRecord
             'timestamp' => [
                 'class' => TimestampBehavior::class,
                 'createdAtAttribute' => 'created_at',
+                'updatedAtAttribute' => false,
                 'value' => new \yii\db\Expression('NOW()'),
             ],
         ];
@@ -28,6 +29,7 @@ class StockCount extends ActiveRecord
             [['warehouse_id', 'title'], 'required'],
             [['warehouse_id', 'counted_by', 'approved_by'], 'integer'],
             [['title'], 'string', 'max' => 255],
+            [['approved_at', 'counted_at'], 'date', 'format' => 'php:Y-m-d'],
             [['status'], 'in', 'range' =>['draft','ongoing','completed','approved','cancelled']],
         ];
     }
@@ -57,7 +59,7 @@ class StockCount extends ActiveRecord
 
     public function getVariant()
     {
-        return $this->hasOne(Variant::class, ['id' => 'variant_id']);
+        return $this->hasOne(\ProductManagement\models\ProductVariant::class, ['id' => 'variant_id']);
     }
 
     public function getWarehouse()
@@ -68,5 +70,10 @@ class StockCount extends ActiveRecord
     public function getWarehouseLocation()
     {
         return $this->hasOne(WarehouseLocation::class, ['id' => 'location_id']);
+    }
+
+    public function getItems()
+    {
+        return $this->hasMany(StockCountItem::class, ['stock_count_id' => 'id']);
     }
 }

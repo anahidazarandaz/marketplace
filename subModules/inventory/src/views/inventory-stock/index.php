@@ -73,7 +73,15 @@ $warehouses = ArrayHelper::map(Warehouse::find()->where(['is_deleted' => false])
                             return $model->last_cost_price ? number_format($model->last_cost_price) . ' تومان' : '-';
                         }
                     ],
-                    'updated_at:datetime',
+                    [
+                        'attribute' => 'updated_at',
+                        'format' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->updated_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
                     [
                         'class' => 'yii\grid\ActionColumn',
                         'template' => '{view} {update} {delete}',
