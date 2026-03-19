@@ -70,9 +70,12 @@ class WarehouseLocationController extends Controller
 
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        $model = $this->findModel($id);
+        $warehouseId = $model->warehouse_id;
+
+        $model->delete();
         Yii::$app->session->setFlash('success', 'مکان انبار حذف شد.');
-        return $this->redirect(['index', 'warehouse_id' => $this->findModel($id)->warehouse_id]);
+        return $this->redirect(['index', 'warehouse_id' => $warehouseId]);
     }
 
     protected function findModel($id)

@@ -17,6 +17,7 @@ class WarehouseLocation extends ActiveRecord
             'timestamp' => [
                 'class' => TimestampBehavior::class,
                 'createdAtAttribute' => 'created_at',
+                'updatedAtAttribute' => false,
                 'value' => new \yii\db\Expression('NOW()'),
             ],
         ];
