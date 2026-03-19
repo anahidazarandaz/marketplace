@@ -37,7 +37,7 @@ $transactionTypes = [
     ]); ?>
 
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-md-6">
             <div class="card" style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 15px; margin-bottom: 20px;">
                 <h6 class="fw-bold mb-3" style="color: #396ACC;">اطلاعات تراکنش</h6>
 
@@ -70,7 +70,9 @@ $transactionTypes = [
 
                 <?= $form->field($model, 'description')->textarea(['rows' => 3, 'placeholder' => 'توضیحات تکمیلی...']) ?>
             </div>
+        </div>
 
+        <div class="col-md-6">
             <div class="card" style="background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 15px; margin-bottom: 20px;">
                 <h6 class="fw-bold mb-3" style="color: #396ACC;">اطلاعات مکانی و ارجاع</h6>
                 <div class="row">
@@ -91,21 +93,6 @@ $transactionTypes = [
                 </div>
             </div>
         </div>
-
-        <div class="col-md-4">
-            <div class="card" style="background-color: #E0EDFF; border: 1px solid #396ACC; border-radius: 8px; padding: 20px;">
-                <h6 class="fw-bold mb-3" style="color: #396ACC;">تنظیمات</h6>
-
-                <div class="form-group mt-3">
-                    <label class="form-label d-block mb-2">وضعیت فعال بودن:</label>
-                    <div class="form-check form-switch">
-                        <input type="hidden" name="StockTransaction[is_active]" value="0">
-                        <input type="checkbox" class="form-check-input" id="stocktransaction-is_active" name="StockTransaction[is_active]" value="1" <?= $model->is_active ? 'checked' : '' ?> style="width: 3em; height: 1.5em; cursor: pointer;">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <div class="form-group mt-4 text-center">
         <?= Html::submitButton('<i class="fas fa-save"></i> ثبت تراکنش', ['class' => 'btn btn-lg fw-bold', 'style' => 'background-color: #396ACC; color: white; width: 200px; border-radius: 8px;']) ?>

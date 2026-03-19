@@ -51,6 +51,16 @@ class StockTransactionController extends Controller
         return $this->render('create', ['model' => $model]);
     }
 
+    public function actionUpdate($id)
+    {
+        throw new \yii\web\NotFoundHttpException('تراکنش‌های انبار قابلیت ویرایش ندارند.');
+    }
+
+    public function actionDelete($id)
+    {
+        throw new \yii\web\NotFoundHttpException('تراکنش‌های انبار قابل حذف نیستند.');
+    }
+
     protected function findModel($id)
     {
         if (($model = StockTransaction::findOne($id)) !== null) {

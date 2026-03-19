@@ -84,33 +84,23 @@ $transactionTypes = [
                     [
                         'attribute' => 'created_at',
                         'label' => 'تاریخ',
-                        'format' => 'datetime',
+                        'format' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->created_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
                         'filter' => false,
                     ],
                     [
                         'class' => 'yii\grid\ActionColumn',
-                        'template' => '{view} {update} {delete}',
+                        'template' => '{view}',
                         'buttons' => [
                             'view' => function ($url, $model) {
                                 return Html::a('<i class="fas fa-eye"></i>', $url, [
                                     'class' => 'btn btn-sm rounded-circle',
                                     'style' => 'width: 35px; height: 35px; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: #396ACC; background-color: #E0EDFF; transition: all 0.2s; border: none;',
                                     'title' => 'مشاهده'
-                                ]);
-                            },
-                            'update' => function ($url, $model) {
-                                return Html::a('<i class="fas fa-edit"></i>', $url, [
-                                    'class' => 'btn btn-sm rounded-circle',
-                                    'style' => 'width: 35px; height: 35px; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: #198754; background-color: #d1e7dd; transition: all 0.2s; border: none;',
-                                    'title' => 'ویرایش'
-                                ]);
-                            },
-                            'delete' => function ($url, $model) {
-                                return Html::a('<i class="fas fa-trash"></i>', $url, [
-                                    'class' => 'btn btn-sm rounded-circle',
-                                    'style' => 'width: 35px; height: 35px; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: #dc3545; background-color: #f8d7da; transition: all 0.2s; border: none;',
-                                    'title' => 'حذف',
-                                    'data' => ['confirm' => 'آیا از حذف این مورد اطمینان دارید؟', 'method' => 'post',]
                                 ]);
                             },
                         ],

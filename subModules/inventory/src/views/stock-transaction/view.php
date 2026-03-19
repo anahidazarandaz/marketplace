@@ -24,8 +24,7 @@ $transactionTypes = [
         <div style="padding: 20px; background-color: #E0EDFF; border-bottom: 3px solid #396ACC; display: flex; justify-content: space-between; align-items: center;">
             <h1 style="margin: 0; font-size: 1.5rem; color: #396ACC;"><?= Html::encode($this->title) ?></h1>
             <div>
-                <?= Html::a('ویرایش', ['update', 'id' => $model->id], ['class' => 'btn fw-bold', 'style' => 'background-color: #198754; color: white; border: none; border-radius: 6px; margin-left: 5px;']) ?>
-                <?= Html::a('حذف', ['delete', 'id' => $model->id], ['class' => 'btn fw-bold', 'style' => 'background-color: #dc3545; color: white; border: none; border-radius: 6px;', 'data' => ['confirm' => 'آیا مطمئن هستید؟', 'method' => 'post',]]) ?>
+                <?= Html::a('<i class="fas fa-arrow-left"></i> بازگشت به لیست', ['index'], ['class' => 'btn text-white fw-bold', 'style' => 'background-color: #6c757d; border: none;']) ?>
             </div>
         </div>
         <div style="padding: 20px;">
@@ -33,7 +32,6 @@ $transactionTypes = [
                 'model' => $model,
                 'options' => ['class' => 'table table-striped mb-0 text-center', 'style' => 'font-size: 14px;'],
                 'attributes' => [
-                    'id',
                     [
                         'attribute' => 'warehouse_id',
                         'value' => $model->warehouse ? $model->warehouse->title : '-',
@@ -54,27 +52,20 @@ $transactionTypes = [
                     'batch_number',
                     'description:ntext',
                     [
-                        'label' => 'مبدا / مقصد',
-                        'format' => 'raw',
-                        'value' => function ($model) {
-                            $source = $model->sourceLocation ? $model->sourceLocation->name : '-';
-                            $dest = $model->destLocation ? $model->destLocation->name : '-';
-                            return "از: $source <br> به: $dest";
-                        }
-                    ],
-                    [
                         'label' => 'ارجاع',
                         'value' => function ($model) {
                             return $model->reference_type . ' (' . $model->reference_id . ')';
                         }
                     ],
                     [
-                        'attribute' => 'is_active',
-                        'format' => 'raw',
-                        'value' => $model->is_active ? '<span class="badge bg-success">فعال</span>' : '<span class="badge bg-danger">غیرفعال</span>',
-                    ],
-                    'created_at:datetime',
-                ],
+                        'attribute' => 'created_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->created_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],                ],
             ]) ?>
         </div>
     </div>
