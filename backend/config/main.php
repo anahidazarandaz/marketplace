@@ -11,9 +11,19 @@ return [
     'basePath' => dirname(__DIR__),
     'controllerNamespace' => 'backend\controllers',
     'bootstrap' => ['log', \common\components\TenantDatabaseBootstrap::class],
-    'modules' => [],
-    'as moduleAccess' => [
-        'class' => \common\filters\ModuleAccessFilter::class,
+    'modules' => [
+        'api' => [
+            'class' => 'Inventory\api\Module',
+        ],
+        'inventory' => [
+            'class' => 'Inventory\Module',
+        ],
+    ],
+//    'as moduleAccess' => [
+//        'class' => \common\filters\ModuleAccessFilter::class,
+//    ],
+    'aliases' => [
+        '@Inventory' => '@subModules/inventory/src',
     ],
     'components' => [
         'request' => [
@@ -44,7 +54,10 @@ return [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+//                'inventory/<controller>/<action>' => 'inventory/<controller>/<action>',
+//                'inventory/<controller>/<action>/<id:\d+>' => 'inventory/<controller>/<action>',
             ],
+
         ],
     ],
     'params' => $params,
