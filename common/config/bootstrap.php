@@ -6,3 +6,4 @@ Yii::setAlias('@console', dirname(dirname(__DIR__)) . '/console');
 
 Yii::setAlias('@subModules', dirname(dirname(__DIR__)) . '/subModules');
 Yii::setAlias('@ProductManagement', '@subModules/product_management/src');
+Yii::setAlias('@Inventory', '@subModules/inventory/src');

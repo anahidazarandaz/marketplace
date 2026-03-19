@@ -28,9 +28,6 @@ return [
 //    'as moduleAccess' => [
 //        'class' => \common\filters\ModuleAccessFilter::class,
 //    ],
-    'aliases' => [
-        '@Inventory' => '@subModules/inventory/src',
-    ],
     'components' => [
         'i18n' => [
             'translations' => [
