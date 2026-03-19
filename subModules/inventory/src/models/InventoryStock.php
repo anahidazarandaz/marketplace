@@ -28,6 +28,17 @@ class InventoryStock extends ActiveRecord
             [['warehouse_id', 'variant_id'], 'required'],
             [['warehouse_id', 'variant_id', 'quantity_on_hand', 'quantity_reserved', 'reorder_level', 'max_stock'], 'integer'],
             [['last_cost_price'], 'number'],
+            [
+                ['warehouse_id', 'variant_id'],
+                'unique',
+                'targetAttribute' => ['warehouse_id', 'variant_id'],
+                'message' => 'این محصول قبلاً برای این انبار ثبت شده است.',
+                'filter' => function ($query) {
+                    if (!$this->isNewRecord) {
+                        $query->andWhere(['<>', 'id', $this->id]);
+                    }
+                },
+            ],
         ];
     }
 
@@ -35,8 +46,8 @@ class InventoryStock extends ActiveRecord
     {
         return [
             'id' => 'شناسه',
-            'warehouse_id' => 'شناسه انبار',
-            'variant_id' => 'شناسه variant',
+            'warehouse_id' => 'انبار',
+            'variant_id' => 'کالا',
             'quantity_on_hand' => 'مقدار موجود',
             'quantity_reserved' => 'مقدار رزرو شده',
             'reorder_level' => 'حد سفارش دوباره',
@@ -61,6 +72,6 @@ class InventoryStock extends ActiveRecord
 
     public function getVariant()
     {
-        return $this->hasOne(Variant::class, ['id' => 'variant_id']);
+        return $this->hasOne(\ProductManagement\models\ProductVariant::class, ['id' => 'variant_id']);
     }
 }

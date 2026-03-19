@@ -22,7 +22,6 @@ $this->title = 'موجودی: ' . ($model->variant ? $model->variant->variant_la
                 'model' => $model,
                 'options' => ['class' => 'table table-striped mb-0 text-center', 'style' => 'font-size: 14px;'],
                 'attributes' => [
-                    'id',
                     [
                         'attribute' => 'warehouse_id',
                         'value' => $model->warehouse ? $model->warehouse->title : '-',
@@ -34,12 +33,13 @@ $this->title = 'موجودی: ' . ($model->variant ? $model->variant->variant_la
                     [
                         'attribute' => 'quantity_on_hand',
                         'label' => 'موجودی فعلی',
-                        'contentOptions' => function ($model) {
+                        'format' => 'raw',
+                        'value' => function ($model) {
                             $qty = $model->quantity_on_hand;
                             $color = '#198754';
                             if ($qty <= 0) $color = '#dc3545';
                             elseif ($qty <= $model->reorder_level) $color = '#ffc107';
-                            return ['style' => "font-weight: bold; color: $color; direction: ltr; font-size: 16px;"];
+                            return "<span style='font-weight: bold; color: $color; direction: ltr; font-size: 16px;'>$qty</span>";
                         },
                     ],
                     [
@@ -61,7 +61,16 @@ $this->title = 'موجودی: ' . ($model->variant ? $model->variant->variant_la
                         'attribute' => 'last_cost_price',
                         'value' => $model->last_cost_price ? number_format($model->last_cost_price) . ' تومان' : '-',
                     ],
-                    'updated_at:datetime',
+//                    'updated_at:datetime',
+                    [
+                        'attribute' => 'updated_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->updated_at
+                                ? Yii::$app->formatter->asDate($model->updated_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
                 ],
             ]) ?>
         </div>
