@@ -4,7 +4,7 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model ProductManagement\models\Category */
 
-$this->title = 'ویرایش دسته‌بندی: ' . $model->name;
+$this->title = 'ویرایش دسته‌بندی: ' . $model->title;
 
 ?>
 

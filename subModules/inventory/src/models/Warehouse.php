@@ -43,7 +43,7 @@ class Warehouse extends ActiveRecord
             'latitude' => 'عرض جغرافیایی',
             'longitude' => 'طول جغرافیایی',
             'manager_id' => 'مدیریت',
-            'is_active' => 'وضعیت فعال',
+            'is_active' => 'وضعیت فعال بودن',
             'is_deleted' => 'حذف شده',
             'deleted_by' => 'حذف توسط',
             'deleted_at' => 'تاریخ حذف',
