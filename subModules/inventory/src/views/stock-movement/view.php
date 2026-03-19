@@ -29,7 +29,6 @@ $statuses = [
                 'model' => $model,
                 'options' => ['class' => 'table table-striped mb-0 text-center', 'style' => 'font-size: 14px;'],
                 'attributes' => [
-                    'id',
                     [
                         'attribute' => 'from_warehouse_id',
                         'value' => $model->fromWarehouse ? $model->fromWarehouse->title : '-',
@@ -59,8 +58,26 @@ $statuses = [
                         }
                     ],
                     'notes:ntext',
-                    'created_at:datetime',
-                    'updated_at:datetime',
+//                    'created_at:datetime',
+//                    'updated_at:datetime',
+                    [
+                        'attribute' => 'created_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->created_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
+                    [
+                        'attribute' => 'updated_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->updated_at
+                                ? Yii::$app->formatter->asDate($model->updated_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
                 ],
             ]) ?>
         </div>

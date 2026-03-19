@@ -28,7 +28,7 @@ class StockMovement extends ActiveRecord
         return [
             [['from_warehouse_id', 'to_warehouse_id', 'variant_id', 'quantity'], 'required'],
             [['from_warehouse_id', 'to_warehouse_id', 'variant_id', 'quantity', 'requested_by', 'completed_by', 'created_by'], 'integer'],
-            [['notes'], 'text'],
+            ['notes', 'string', 'max' => 1000],
             [['status'], 'in', 'range' =>['pending','in_transit','completed','cancelled']],
         ];
     }
@@ -57,5 +57,20 @@ class StockMovement extends ActiveRecord
         $scenarios['create'] = ['from_warehouse_id', 'to_warehouse_id', 'variant_id', 'quantity', 'status', 'requested_by', 'completed_by', 'notes'];
         $scenarios['update'] = $scenarios['create'];
         return $scenarios;
+    }
+
+    public function getFromWarehouse()
+    {
+        return $this->hasOne(Warehouse::class, ['id' => 'from_warehouse_id']);
+    }
+
+    public function getToWarehouse()
+    {
+        return $this->hasOne(Warehouse::class, ['id' => 'to_warehouse_id']);
+    }
+
+    public function getVariant()
+    {
+        return $this->hasOne(\ProductManagement\models\ProductVariant::class, ['id' => 'variant_id']);
     }
 }

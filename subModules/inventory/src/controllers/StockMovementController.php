@@ -62,6 +62,16 @@ class StockMovementController extends Controller
         return $this->render('update', ['model' => $model]);
     }
 
+    public function actionDelete($id)
+    {
+        $model = $this->findModel($id);
+        $model->status = 'cancelled';
+        $model->save();
+
+        Yii::$app->session->setFlash('success', 'جابجایی لغو شد.');
+        return $this->redirect(['index']);
+    }
+
     protected function findModel($id)
     {
         if (($model = StockMovement::findOne($id)) !== null) {
