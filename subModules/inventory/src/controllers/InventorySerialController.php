@@ -64,9 +64,16 @@ class InventorySerialController extends Controller
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'اطلاعات سریال بروزرسانی شد.');
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load(Yii::$app->request->post()))
+        {
+            try {
+                if ($model->save()) {
+                    Yii::$app->session->setFlash('success', 'اطلاعات سریال بروزرسانی شد.');
+                    return $this->redirect(['view', 'id' => $model->id]);
+                }
+            } catch (\Exception $e) {
+                Yii::$app->session->setFlash('error', 'خطایی رخ داد: ' . $e->getMessage());
+            }
         }
 
         return $this->render('update', ['model' => $model]);

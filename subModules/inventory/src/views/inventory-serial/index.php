@@ -81,8 +81,10 @@ $statuses = [
                         'attribute' => 'purchase_cost',
                         'label' => 'قیمت خرید',
                         'value' => function ($model) {
-                            return $model->purchase_cost ? number_format($model->purchase_cost) . ' تومان' : '-';
-                        }
+                            return $model->purchase_cost !== null
+                                ? Yii::$app->formatter->asDecimal($model->purchase_cost) . ' تومان'
+                                : '-';
+                        },
                     ],
                     'created_at:datetime',
                     [

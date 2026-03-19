@@ -6,6 +6,7 @@ use Inventory\models\InventorySerial;
 use Inventory\models\Warehouse;
 use Inventory\models\WarehouseLocation;
 use ProductManagement\models\ProductVariant;
+//use kartik\select2\Select2; // for related locations based on the selected warehouse
 
 /* @var $model Inventory\models\InventorySerial */
 
@@ -50,9 +51,30 @@ $statuses = [
                 <div class="row">
                     <div class="col-md-6">
                         <?= $form->field($model, 'warehouse_id')->dropDownList($warehouses, ['prompt' => 'انتخاب انبار...']) ?>
+
+<!--                        --><?php //= $form->field($model, 'warehouse_id')->dropDownList(
+//                            ArrayHelper::map(Warehouse::find()->all(), 'id', 'title'),
+//                            [
+//                                'prompt' => 'انتخاب انبار',
+//                                'id' => 'warehouse-select',
+//                                'onchange' => '
+//                                    $.get("' . Url::to(['inventory-serial/list-locations']) . '", {id: $(this).val()}, function(data){
+//                                        $("select#location-select").html(data);
+//                                    });
+//                                '
+//                            ]
+//                        ) ?>
                     </div>
                     <div class="col-md-6">
                         <?= $form->field($model, 'location_id')->dropDownList($locations, ['prompt' => 'انتخاب موقعیت (اختیاری)...']) ?>
+
+<!--                        --><?php //= $form->field($model, 'location_id')->dropDownList(
+//                            [],
+//                            [
+//                                'prompt' => 'ابتدا انبار را انتخاب کنید',
+//                                'id' => 'location-select',
+//                            ]
+//                        ) ?>
                     </div>
                 </div>
             </div>

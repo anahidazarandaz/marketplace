@@ -64,12 +64,35 @@ $statuses = [
                     ],
                     [
                         'attribute' => 'purchase_cost',
-                        'value' => $model->purchase_cost ? number_format($model->purchase_cost) . ' تومان' : '-',
+//                        'value' => $model->purchase_cost ? number_format($model->purchase_cost) . ' تومان' : '-',
+                        'value' => function ($model) {
+                            return $model->purchase_cost !== null
+                                ? Yii::$app->formatter->asDecimal($model->purchase_cost) . ' تومان'
+                                : '-';
+                        },
                     ],
                     'purchase_date',
                     'warranty_expiry',
-                    'created_at:datetime',
-                    'updated_at:datetime',
+//                    'created_at:datetime',
+//                    'updated_at:datetime',
+                    [
+                        'attribute' => 'created_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->created_at
+                                ? Yii::$app->formatter->asDate($model->created_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
+                    [
+                        'attribute' => 'updated_at',
+                        'type' => 'raw',
+                        'value' => function ($model) {
+                            return $model->updated_at
+                                ? Yii::$app->formatter->asDate($model->updated_at, 'php:Y-m-d H:i:s')
+                                : '-';
+                        },
+                    ],
                 ],
             ]) ?>
         </div>

@@ -39,11 +39,12 @@ class InventorySerial extends ActiveRecord
             [['purchase_cost'], 'number'],
             [['serial_number'], 'string', 'max' => 100],
             [['status'], 'in', 'range' =>['in_stock','sold','reserved','returned','damaged']],
+            [['purchase_date', 'warranty_expiry'], 'date', 'format' => 'php:Y-m-d'],
             [
                 ['serial_number'],
                 'unique',
                 'targetAttribute' => 'serial_number',
-                'message' => 'این شماره سریال قبلاً ثبت شده است.',
+                'message' => 'شماره سریال تکراری است.',
                 'filter' => function ($query) {
                     if (!$this->isNewRecord) {
                         $query->andWhere(['<>', 'id', $this->id]);
@@ -57,15 +58,15 @@ class InventorySerial extends ActiveRecord
     {
         return [
             'id' => 'شناسه',
-            'warehouse_id' => 'شناسه انبار',
-            'variant_id' => 'شناسه variant',
+            'warehouse_id' => 'انبار',
+            'variant_id' => 'محصول',
             'serial_number' => 'شماره سریال',
             'purchase_cost' => 'قیمت خرید',
             'purchase_date' => 'تاریخ خرید',
             'warranty_expiry' => 'انقضاء گارانتی',
             'status' => 'وضعیت',
-            'sale_reference_id' => 'sale_reference_id',
-            'location_id' => 'شناسه موقعیت',
+            'sale_reference_id' => 'شناسه مرجع فروش',
+            'location_id' => 'موقعیت',
             'created_at' => 'تاریخ ایجاد',
             'updated_at' => 'تاریخ بروزرسان',
             'is_deleted' => 'حذف شده',

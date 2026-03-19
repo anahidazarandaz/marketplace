@@ -20,7 +20,7 @@ class m260314_114811_create_inventory_serial_table extends Migration
             'purchase_cost' => $this->decimal(20,4),
             'purchase_date' => $this->date(),
             'warranty_expiry' => $this->date(),
-            'status' => "ENUM('in_stock','sold','reserved','returned','damaged')",
+            'status' => "ENUM('in_stock','sold','reserved','returned','damaged') default 'in_stock'",
             'sale_reference_id' => $this->integer(),
             'location_id' => $this->integer(),
             'created_at' => $this->datetime()->defaultExpression('CURRENT_TIMESTAMP'),
