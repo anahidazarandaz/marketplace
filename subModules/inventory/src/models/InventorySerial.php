@@ -36,9 +36,20 @@ class InventorySerial extends ActiveRecord
             [['warehouse_id', 'variant_id', 'serial_number'], 'required'],
             [['warehouse_id', 'variant_id', 'sale_reference_id', 'location_id'], 'integer'],
             [['is_deleted'], 'boolean'],
-            [['purchase_cost'], 'decimal'],
+            [['purchase_cost'], 'number'],
             [['serial_number'], 'string', 'max' => 100],
             [['status'], 'in', 'range' =>['in_stock','sold','reserved','returned','damaged']],
+            [
+                ['serial_number'],
+                'unique',
+                'targetAttribute' => 'serial_number',
+                'message' => 'این شماره سریال قبلاً ثبت شده است.',
+                'filter' => function ($query) {
+                    if (!$this->isNewRecord) {
+                        $query->andWhere(['<>', 'id', $this->id]);
+                    }
+                },
+            ],
         ];
     }
 
@@ -71,7 +82,7 @@ class InventorySerial extends ActiveRecord
 
     public function getVariant()
     {
-        return $this->hasOne(Variant::class, ['id' => 'variant_id']);
+        return $this->hasOne(\ProductManagement\models\ProductVariant::class, ['id' => 'variant_id']);
     }
 
     public function getWarehouse()

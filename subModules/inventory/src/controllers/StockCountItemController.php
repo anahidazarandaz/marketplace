@@ -1,16 +1,15 @@
 <?php
-
 namespace Inventory\controllers;
 
-use Inventory\models\StockCount;
-use Inventory\models\StockCountSearch;
+use Inventory\models\StockCountItem;
+use Inventory\models\StockCountItemSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
-class StockCountController extends Controller
+class StockCountItemController extends Controller
 {
     public function behaviors()
     {
@@ -22,7 +21,7 @@ class StockCountController extends Controller
 
     public function actionIndex()
     {
-        $searchModel = new StockCountSearch();
+        $searchModel = new StockCountItemSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         return $this->render('index', [
@@ -33,51 +32,42 @@ class StockCountController extends Controller
 
     public function actionView($id)
     {
-        $model = $this->findModel($id);
-        // لود کردن آیتم‌های مربوط به این شمارش
-        $items = $model->items;
-
         return $this->render('view', [
-            'model' => $model,
-            'items' => $items,
+            'model' => $this->findModel($id),
         ]);
     }
 
     public function actionCreate()
     {
-        $model = new StockCount();
-        $model->status = 'draft';
+        $model = new StockCountItem();
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'برگه شمارش ایجاد شد.');
+            Yii::$app->session->setFlash('success', 'آیتم شمارش ثبت شد.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
-
         return $this->render('create', ['model' => $model]);
     }
 
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'برگه شمارش بروزرسانی شد.');
+            Yii::$app->session->setFlash('success', 'آیتم شمارش بروزرسانی شد.');
             return $this->redirect(['view', 'id' => $model->id]);
         }
-
         return $this->render('update', ['model' => $model]);
     }
 
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
-        Yii::$app->session->setFlash('success', 'برگه شمارش حذف شد.');
+        Yii::$app->session->setFlash('success', 'آیتم شمارش حذف شد.');
         return $this->redirect(['index']);
     }
 
     protected function findModel($id)
     {
-        if (($model = StockCount::findOne($id)) !== null) {
+        if (($model = StockCountItem::findOne($id)) !== null) {
             return $model;
         }
         throw new NotFoundHttpException('The requested page does not exist.');

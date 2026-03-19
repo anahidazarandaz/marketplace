@@ -33,7 +33,14 @@ class InventorySerialController extends Controller
 
     public function actionView($id)
     {
-        return $this->render('view', ['model' => $this->findModel($id)]);
+        $model = $this->findModel($id);
+
+        if ($model->is_deleted) {
+            Yii::$app->session->setFlash('error', 'امکان ویرایش آیتم‌های حذف شده وجود ندارد.');
+            return $this->redirect(['view', 'id' => $model->id]);
+        }
+
+        return $this->render('view', ['model' => $model]);
     }
 
     public function actionCreate()
@@ -51,6 +58,11 @@ class InventorySerialController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+
+        if ($model->is_deleted) {
+            Yii::$app->session->setFlash('error', 'امکان ویرایش آیتم‌های حذف شده وجود ندارد.');
+            return $this->redirect(['view', 'id' => $model->id]);
+        }
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'اطلاعات سریال بروزرسانی شد.');

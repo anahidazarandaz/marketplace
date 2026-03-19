@@ -29,7 +29,7 @@ class StockTransaction extends ActiveRecord
             [['warehouse_id', 'variant_id', 'quantity', 'type'], 'required'],
             [['warehouse_id', 'variant_id', 'quantity', 'reference_id', 'source_location_id', 'dest_location_id', 'created_by'], 'integer'],
             [['is_active', 'is_deleted'], 'boolean'],
-            [['unit_cost'], 'decimal'],
+            [['unit_cost'], 'number'],
             [['description'], 'text'],
             [['batch_number', 'reference_type'], 'string', 'max' => 50],
             [['type'], 'in', 'range' =>['purchase_in','sale_out','transfer_in','transfer_out','adjustment','return','reserve','release']],

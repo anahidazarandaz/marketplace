@@ -18,24 +18,13 @@ class Warehouse extends ActiveRecord
         return ArrayHelper::map($warehouses, 'id', 'title');
     }
 
-    public function behaviors()
-    {
-        return [
-            'timestamp' => [
-                'class' => TimestampBehavior::class,
-                'deletedAtAttribute' => 'deleted_at',
-                'value' => new \yii\db\Expression('NOW()'),
-            ],
-        ];
-    }
-
     public function rules()
     {
         return [
             [['title', 'code', 'manager_id'], 'required'],
             [['manager_id', 'deleted_by'], 'integer'],
             [['is_active', 'is_deleted'], 'boolean'],
-            [['latitude', 'longitude'], 'decimal'],
+            [['latitude', 'longitude'], 'number'],
             [['address'], 'string'],
             [['title'], 'string', 'max' => 255],
             [['code'], 'string', 'max' => 50],

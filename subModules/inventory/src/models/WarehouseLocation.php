@@ -60,4 +60,9 @@ class WarehouseLocation extends ActiveRecord
     {
         return $this->hasOne(Warehouse::class, ['id' => 'warehouse_id']);
     }
+
+    public function getParent()
+    {
+        return $this->hasOne(WarehouseLocation::class, ['id' => 'parent_id']);
+    }
 }

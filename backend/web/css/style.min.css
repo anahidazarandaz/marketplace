@@ -11214,6 +11214,7 @@ body[data-theme="dark"] .manage-table tr.advanced-table {
     position: relative;
     transition: .2s ease-in;
     display: none
+    display: block
 }
 
 .page-wrapper > .page-content {

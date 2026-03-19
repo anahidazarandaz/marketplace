@@ -1,5 +1,5 @@
 <?php
-namespace Inventory\Controllers;
+namespace Inventory\controllers;
 
 use Inventory\models\Warehouse;
 use Inventory\models\WarehouseSearch;

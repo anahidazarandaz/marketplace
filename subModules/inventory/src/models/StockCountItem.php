@@ -65,4 +65,9 @@ class StockCountItem extends ActiveRecord
     {
         return $this->hasOne(WarehouseLocation::class, ['id' => 'location_id']);
     }
+
+    public function getWarehouse()
+    {
+        return $this->hasOne(Warehouse::class, ['id' => 'warehouse_id']);
+    }
 }

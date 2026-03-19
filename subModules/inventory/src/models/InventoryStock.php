@@ -27,7 +27,7 @@ class InventoryStock extends ActiveRecord
         return [
             [['warehouse_id', 'variant_id'], 'required'],
             [['warehouse_id', 'variant_id', 'quantity_on_hand', 'quantity_reserved', 'reorder_level', 'max_stock'], 'integer'],
-            [['last_cost_price'], 'decimal'],
+            [['last_cost_price'], 'number'],
         ];
     }
 
