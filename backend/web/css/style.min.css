@@ -11213,6 +11213,7 @@ body[data-theme="dark"] .manage-table tr.advanced-table {
     background: #edf1f5;
     position: relative;
     transition: .2s ease-in;
+    display: none
     display: block
 }
 

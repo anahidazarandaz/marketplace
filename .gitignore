@@ -44,5 +44,6 @@ phpunit.phar
 
 submodules/*
 !submodules/product_management
+!submodules/inventory
 !submodules/hesabro-helpers
 !submodules/sidebar

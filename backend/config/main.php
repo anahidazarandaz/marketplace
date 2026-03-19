@@ -16,14 +16,21 @@ return [
     'modules' => [
         'api' => [
             'class' => 'ProductManagement\api\Module',
+//            'class' => 'Inventory\api\Module',
         ],
         'product_management' => [
             'class' => 'ProductManagement\Module',
+        ],
+        'inventory' => [
+            'class' => 'Inventory\Module',
         ],
     ],
 //    'as moduleAccess' => [
 //        'class' => \common\filters\ModuleAccessFilter::class,
 //    ],
+    'aliases' => [
+        '@Inventory' => '@subModules/inventory/src',
+    ],
     'components' => [
         'i18n' => [
             'translations' => [
@@ -33,7 +40,6 @@ return [
                 ],
             ],
         ],
-
         'request' => [
             'csrfParam' => '_csrf-backend',
         ],
