@@ -62,4 +62,9 @@ class Warehouse extends ActiveRecord
     {
         return $this->hasOne(WarehouseLocation::class, ['warehouse_id' => 'id']);
     }
+
+    public function getStocks()
+    {
+        return $this->hasMany(InventoryStock::class, ['warehouse_id' => 'id']);
+    }
 }

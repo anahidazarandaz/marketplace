@@ -3,6 +3,8 @@ namespace Inventory\models;
 
 use yii\db\ActiveRecord;
 use yii\behaviors\TimestampBehavior;
+use yii;
+use yii\db\Exception;
 
 class StockCount extends ActiveRecord
 {
@@ -52,7 +54,7 @@ class StockCount extends ActiveRecord
     public function scenarios()
     {
         $scenarios = parent::scenarios();
-        $scenarios['create'] = ['title', 'code', 'address', 'postal_code', 'latitude', 'longitude', 'manager_id', 'is_active'];
+        $scenarios['create'] = ['warehouse_id', 'title', 'status', 'counted_by', 'approved_by', 'counted_at', 'approved_at'];
         $scenarios['update'] = $scenarios['create'];
         return $scenarios;
     }
@@ -75,5 +77,80 @@ class StockCount extends ActiveRecord
     public function getItems()
     {
         return $this->hasMany(StockCountItem::class, ['stock_count_id' => 'id']);
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+
+        if (isset($changedAttributes['status']) && $this->status == 'approved') {
+            $this->processApproval();
+        }
+    }
+
+    private function processApproval()
+    {
+        // rollback
+        $transaction = Yii::$app->db->beginTransaction();
+
+        try {
+            // find all StockCountItems belong to this StockCount
+            $items = StockCountItem::findAll(['stock_count_id' => $this->id]);
+
+            if (empty($items)) {
+                throw new Exception('هیچ آیتمی برای این شمارش یافت نشد.');
+            }
+
+            foreach ($items as $item) {
+                $variance = $item->counted_qty - $item->expected_qty;
+
+                $stock = InventoryStock::findOne([
+                    'warehouse_id' => $this->warehouse_id,
+                    'variant_id' => $item->variant_id
+                ]);
+
+                if ($stock) {
+                    $stock->quantity_on_hand = $item->counted_qty;
+                    $stock->save(false);
+                } else {
+                    $stock = new InventoryStock();
+                    $stock->warehouse_id = $this->warehouse_id;
+                    $stock->variant_id = $item->variant_id;
+                    $stock->quantity_on_hand = $item->counted_qty;
+                    $stock->save(false);
+                }
+
+                if ($variance != 0) {
+                    $trans = new StockTransaction();
+                    $trans->warehouse_id = $this->warehouse_id;
+                    $trans->variant_id = $item->variant_id;
+                    $trans->quantity = abs($variance); // abs = positive value
+
+                    // future change in StockTransaction table definition: you can use 'adjustment_in' and 'adjustment_out' instead of 'adjustment' in 'type' column
+                    if ($variance > 0) {
+                        $trans->type = 'adjustment';
+                        $trans->description = "افزایش موجودی بر اساس شمارش (شماره برگه: {$this->title})";
+                    } else {
+                        $trans->type = 'adjustment';
+                        $trans->description = "کاهش موجودی بر اساس شمارش (شماره برگه: {$this->title})";
+                    }
+//                    $trans->type = 'adjustment';
+//                    $trans->description = "تنظیم موجودی - شمارش شماره {$this->title}";
+
+                    $trans->reference_type = 'StockCount';
+                    $trans->reference_id = $this->id;
+                    $trans->created_by = $this->approved_by;
+
+                    $trans->save(false);
+                }
+            }
+
+            $transaction->commit();
+            Yii::$app->session->setFlash('success', 'موجودی بروزرسانی شد.');
+
+        } catch (Exception $e) {
+            $transaction->rollBack();
+            Yii::$app->session->setFlash('error', 'خطا: ' . $e->getMessage());
+        }
     }
 }

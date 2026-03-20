@@ -17,6 +17,7 @@ class InventoryStock extends ActiveRecord
             'timestamp' => [
                 'class' => TimestampBehavior::class,
                 'updatedAtAttribute' => 'updated_at',
+                'createdAtAttribute' => false,
                 'value' => new \yii\db\Expression('NOW()'),
             ],
         ];
@@ -73,5 +74,11 @@ class InventoryStock extends ActiveRecord
     public function getVariant()
     {
         return $this->hasOne(\ProductManagement\models\ProductVariant::class, ['id' => 'variant_id']);
+    }
+
+    public function getProduct()
+    {
+        return $this->hasOne(\ProductManagement\models\Product::class, ['id' => 'product_id'])
+            ->via('variant');
     }
 }

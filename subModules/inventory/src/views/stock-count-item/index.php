@@ -57,7 +57,7 @@ $variants = ArrayHelper::map(ProductVariant::find()->where(['is_deleted' => fals
                     ],
                     [
                         'attribute' => 'expected_qty',
-                        'label' => 'توقعی',
+                        'label' => 'توقع',
                         'contentOptions' => ['style' => 'direction: ltr;'],
                     ],
                     [

@@ -61,6 +61,25 @@ class ProductVariant extends ActiveRecord
         return $scenarios;
     }
 
+    // new record in ProductVariant --cause--> new records in InventoryStock for each active warehouse.
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+
+        if ($insert) {
+            $warehouses = \Inventory\models\Warehouse::find()->where(['is_active' => true])->all();
+
+            foreach ($warehouses as $warehouse) {
+                $stock = new \Inventory\models\InventoryStock();
+                $stock->warehouse_id = $warehouse->id;
+                $stock->variant_id = $this->id;
+                $stock->last_cost_price = $this->price_reference;
+                $stock->quantity_on_hand = 0;
+                $stock->save();
+            }
+        }
+    }
+
     public function getProduct()
     {
         return $this->hasOne(Product::class, ['id' => 'product_id']);

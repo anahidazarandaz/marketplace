@@ -77,7 +77,7 @@ $warehouses = ArrayHelper::map(Warehouse::find()->where(['is_deleted' => false])
                         'attribute' => 'updated_at',
                         'format' => 'raw',
                         'value' => function ($model) {
-                            return $model->created_at
+                            return $model->updated_at
                                 ? Yii::$app->formatter->asDate($model->updated_at, 'php:Y-m-d H:i:s')
                                 : '-';
                         },
