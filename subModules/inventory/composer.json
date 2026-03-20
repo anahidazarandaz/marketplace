@@ -1,7 +1,7 @@
 {
   "autoload": {
     "psr-4": {
-      "ProductManagement\\": "subModules/product_management/src/"
+      "Inventory\\": "subModules/inventory/src/"
     }
   }
 }
