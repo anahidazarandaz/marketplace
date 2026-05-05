@@ -36,7 +36,9 @@
         "psr-4": {
             "hesabro\\helpers\\": "subModules/hesabro-helpers/src/",
             "hesabro\\sidebar\\": "subModules/sidebar/src/",
-            "ProductManagement\\": "subModules/product_management/src/"
+            "ProductManagement\\": "subModules/product_management/src/",
+            "hesabro\\task\\": "subModules/task/src/"
+
         }
     },
     "autoload-dev": {

@@ -455,4 +455,9 @@ class TenantController extends Controller
             Yii::$app->set('db', $originalDb);
         }
     }
+
+    public function actionPassword(){
+        $pass=Yii::$app->security->generatePasswordHash(1234);
+        echo $pass;
+    }
 }

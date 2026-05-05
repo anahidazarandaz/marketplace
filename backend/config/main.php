@@ -24,6 +24,9 @@ return [
         'inventory' => [
             'class' => 'Inventory\Module',
         ],
+        'task' => [
+            'class' => 'hesabro\task\Module'
+        ],
     ],
 //    'as moduleAccess' => [
 //        'class' => \common\filters\ModuleAccessFilter::class,

@@ -101,4 +101,27 @@ class SiteController extends Controller
 
         return $this->goHome();
     }
+
+    public function actionSidebarTree(): array
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+
+        return [
+            'id' => 1000,
+            'label' => Yii::t('app', 'چترا'),
+            'name' => Yii::t('app', 'چترا'),
+            'module' => 'chatra',
+            'url' => '/site/index',
+            'items' => [
+                [
+                    'id' => 1001,
+                    'label' => Yii::t('app', 'Dashboard'),
+                    'name' => Yii::t('app', 'Dashboard'),
+                    'module' => 'chatra',
+                    'url' => '/site/index',
+                    'items' => [],
+                ],
+            ],
+        ];
+    }
 }
