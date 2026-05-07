@@ -2,6 +2,7 @@
 
 namespace common\models;
 
+use PhpParser\Node\Stmt\Static_;
 use Yii;
 use yii\base\NotSupportedException;
 use yii\behaviors\TimestampBehavior;
@@ -63,7 +64,7 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'email', 'role'], 'required'],
+            [['username', 'role'], 'required'],
             [['username', 'email'], 'unique'],
             [['role'], 'string', 'max' => 255],
             [['role'], 'in', 'range' => ['user', 'admin']],
@@ -89,7 +90,7 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public static function findIdentityByAccessToken($token, $type = null)
     {
-        throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
+         return Static::findOne(['verification_token'=>$token]);
     }
 
     /**
@@ -150,6 +151,8 @@ class User extends ActiveRecord implements IdentityInterface
         $expire = Yii::$app->params['user.passwordResetTokenExpire'];
         return $timestamp + $expire >= time();
     }
+
+
 
     /**
      * {@inheritdoc}
