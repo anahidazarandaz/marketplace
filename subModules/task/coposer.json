@@ -1,0 +1,23 @@
+{
+    "name": "hesabro/logistic",
+    "type": "yii2-extension",
+    "license": "BSD-3-Clause",
+    "autoload": {
+        "psr-4": {
+            "common\\": "common/",
+            "frontend\\": "frontend/",
+            "backend\\": "backend/",
+            "console\\": "console/",
+            "hesabro\\task\\": "subModules/task/src/"
+        }
+    },
+
+    "authors": [
+        {
+            "name": "Moslem Tayari",
+            "email": "avapardazmota@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {}
+}

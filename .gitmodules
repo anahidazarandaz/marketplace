@@ -9,6 +9,6 @@
 
 
 [submodule "subModules/task"]
-	path = subModules/sidebar
+	path = subModules/task
 	url = git@git.abrsa.ir:hesabro/backend-modules/task.git
 	branch = anahid-azarandaz
