@@ -64,8 +64,8 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'role'], 'required'],
-            [['username', 'email'], 'unique'],
+            [['username', 'role'], 'required','message'=>'این فیلد نمی تواند خالی باشد'],
+            [['username', 'email'], 'unique','message'=>'قبلن ثبت شدخ است'],
             [['role'], 'string', 'max' => 255],
             [['role'], 'in', 'range' => ['user', 'admin']],
             ['status', 'default', 'value' => self::STATUS_INACTIVE],
