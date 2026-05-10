@@ -5,3 +5,10 @@
 	path = subModules/sidebar
 	url = git@git.abrsa.ir:hesabro/backend-modules/sidebar.git
 	branch = leftbar-tips-mobile
+
+
+
+[submodule "subModules/task"]
+	path = subModules/sidebar
+	url = git@git.abrsa.ir:hesabro/backend-modules/task.git
+	branch = anahid-azarandaz
