@@ -3,13 +3,47 @@
 namespace hesabro\task\api\modules\v1\controllers;
 
 use hesabro\task\api\modules\v1\controllers\ApiController;
-use hesabro\task\api\modules\v1\controllers\BaseApiController;
 use hesabro\task\models\Subtask;
-use common\models\tasks\Tasks;
+use yii\filters\AccessControl;
+use yii\filters\VerbFilter;
 use yii\helpers\ArrayHelper;
+use hesabro\task\models\Tasks;
 
-class SubtaskController extends  BaseApiController
+
+
+class SubtaskController extends  ApiController
 {
+
+    public function behaviors()
+    {
+        return array_merge(
+            parent::behaviors(),
+            [
+
+                'Verbs'=>[
+                    'class' => VerbFilter::class,
+                    'actions' => [
+                        'update' => ['PUT'],
+                        'delete'=>['DELETE'],
+                        'create'=>['POST'],
+                        'index'=>['GET']
+
+                    ]
+                ],
+                'access' => [
+                    'class' => AccessControl::class,
+                    'rules' => [
+                        [
+
+                            'allow' => true,
+                            'roles' => ['@'],
+                        ],
+                    ],
+                ],
+            ]
+        );
+    }
+
     public function actionIndex(string $detail = null, int $task_id = null, bool $done = null, $include_deleted = false)
     {     if ($include_deleted) {
         $query = Subtask::find()->where(['!=', 'deleted_at', null]);
@@ -58,10 +92,10 @@ class SubtaskController extends  BaseApiController
         $sub_task=new Subtask();
         $sub_task->detail=$detail;
 
-        if($task_id!==null){
-            $task=Tasks::findOne($task_id);
-            if(empty($task)){
-                $this->error('تسک مورد نظر یافت نشد',404);
+        if ($task_id !== null) {
+            $task = Tasks::findOne($task_id);
+            if ($task === null) {
+                return $this->error('تسک مورد نظر یافت نشد، کجای کاری؟', 404);
             }
         }
 
@@ -108,10 +142,7 @@ class SubtaskController extends  BaseApiController
             return $this->error('زیر وظیفه مورد نظر یافت نشد',404);
         }
 
-        if(!$request->isPut){
-            return $this->error('متد درخواست معتبر نیست',405);
 
-        }
 
         $data = $request->getBodyParams();
         $sub_tasks->load($data, '');
@@ -127,5 +158,9 @@ class SubtaskController extends  BaseApiController
         return $this->error('خطا در به روزرسانی زیر تسک '.$id, 500);
 
     }
+
+
+
+
 
 }
