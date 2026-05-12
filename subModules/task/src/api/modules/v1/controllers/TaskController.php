@@ -63,7 +63,7 @@ class TaskController extends  ApiController
         ];
         $limit = min(max(1, $limit), 100);
         $page = max(1, $page);
-        $tasks = Tasks::find();
+        $tasks = Tasks::find()->with('subtasks');
 
 
         if ($order !== null) {
@@ -136,7 +136,7 @@ class TaskController extends  ApiController
             'limit' => $limit,
             'total' => $count
         ];
-        $page_tasks = ArrayHelper::toArray($page_tasks, [Tasks::class => ['id', 'title', 'description', 'priority', 'status', 'tag_json','subtasks']]);
+        $page_tasks = ArrayHelper::toArray($page_tasks, [Tasks::class => ['id', 'title', 'description', 'priority', 'status','subtasks']]);
         return $this->success($page_tasks, $meta);
     }
 
@@ -158,7 +158,7 @@ class TaskController extends  ApiController
             $meta["user status"]=$user_status;
         }
 
-        $task_user = ArrayHelper::toArray($task_user, [User::class => ['full_name', 'email', 'avatar_url', 'phone']]);
+        $task_user = ArrayHelper::toArray($task_user, [User::class => ['username', 'email', 'status']]);
         if (empty($task)) {
             return $this->error('تسک مورد نظر یافت نشد', 404);
         } else {
@@ -189,7 +189,7 @@ class TaskController extends  ApiController
         if ($task->save()) {
             return $this->success('تسک ' . $id . 'با موفیت حذف شد');
         } else {
-            \Yii::error("خطا در حذف کردن تسک $task->errors");
+            \Yii::error("خطا در حذف کردن تسک ".json_encode($task->errors));
             return $this->error('خطا در حذف تسک ها',400);
         }
     }
@@ -379,10 +379,10 @@ class TaskController extends  ApiController
 
 
 
-    public function actionBoardTask(){
+    public function actionBoardTask($board_id){
 
         $tasks = Taskboard::find()
-            ->with(['assignableTasks.subtasks'])
+            ->with(['subtasks'])
             ->all();
 
         return $this->success($tasks);
