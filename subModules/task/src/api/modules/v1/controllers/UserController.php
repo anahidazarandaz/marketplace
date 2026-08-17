@@ -11,10 +11,9 @@ use PHPUnit\Exception;
 use yii\data\Pagination;
 use hesabro\task\api\modules\v1\controllers\BaseApiController;
 use hesabro\task\api\modules\v1\controllers\ApiController;
-use yii\filters\AccessControl;
 use yii\helpers\ArrayHelper;
 use Yii;
-use yii\filters\VerbFilter;
+
 
 class UserController extends  ApiController
 
